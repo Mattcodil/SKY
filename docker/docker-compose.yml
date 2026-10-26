@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: sky-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: sky
+      POSTGRES_PASSWORD: sky_dev_password
+      POSTGRES_DB: sky
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - sky_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  sky_postgres_data:

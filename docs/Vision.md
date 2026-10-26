@@ -1,74 +1,189 @@
-## Sky Vision
+# Sky — Vision
 
+## 1. Our Vision
 
-## Project Name: 
-Sky
+Sky می‌خواهد به یکی از ساده‌ترین و در دسترس‌ترین فضاهای حمایت روانی در جهان تبدیل شود.
 
+فضایی که هر انسان، بدون توجه به وضعیت مالی، محل زندگی یا توانایی پرداخت هزینه‌های سنگین، بتواند در یک لحظه سخت وارد آن شود و احساس کند:
 
-## Tagline: 
-"No one should feel alone."
+> «من مجبور نیستم این لحظه را کاملاً تنها بگذرانم.»
 
+---
 
-## Vision Statement: 
-"Sky is a safe digital space where anyone can share their thoughts, emotions, and struggles without fear of judgment, and receive compassionate support from volunteers, mental health professionals, and a carefully designed AI assistant."
+# 2. The World We Want
 
+امروزه بسیاری از افراد زمانی که از نظر روحی حال خوبی ندارند، به دلایل مختلف به کمک حرفه‌ای دسترسی ندارند.
 
+هزینه، فاصله، ترس از قضاوت، نبود متخصص، محدودیت زمانی یا حتی ناتوانی در بیان مشکل می‌تواند مانع دریافت کمک شود.
 
-## Why Sky Exists: 
-"Millions of people around the world need emotional support but cannot afford therapy or do not know where to start.
+Sky می‌خواهد اولین قدم را ساده‌تر کند.
 
-Sky exists to make emotional support more accessible while respecting privacy, dignity, and safety."
+نه اینکه تمام مشکلات روانی انسان را حل کند.
 
+بلکه بتواند فاصله میان:
 
+> «من حالم خوب نیست»
 
-## Problem: 
-"Therapy is expensive.
-People feel alone.
-Many are afraid of being judged.
-Mental health resources are difficult to access.
-There is no simple place to talk anonymously."
+و
 
+> «یک نفر یا چیزی می‌تواند همین الان کمی کمکم کند»
 
+را کمتر کند.
 
-## Solution: 
-"Sky provides
+---
 
-Anonymous conversations
-Community support
-Verified professionals
-AI companion
-Mood tracking
-Safe environment"
+# 3. Accessibility
 
+در آینده Sky باید بتواند برای افراد مختلف قابل استفاده باشد:
 
+* بدون نیاز به پرداخت
+* بدون نیاز به ثبت‌نام اجباری
+* بدون نیاز به ارائه هویت واقعی
+* با اینترنت ضعیف
+* روی موبایل
+* روی وب
+* در زبان‌های مختلف
 
-## Core Values: 
-"Empathy
+هدف این است که کمک اولیه تا حد ممکن در دسترس باشد.
 
-Privacy
+---
 
+# 4. Human + Technology
+
+Sky قرار نیست فقط یک سیستم AI باشد.
+
+و قرار نیست فقط یک سیستم متشکل از انسان‌ها باشد.
+
+Vision ما ترکیبی از:
+
+```text
+Human Support
+      +
+Professional Knowledge
+      +
+Technology
+      +
+AI
+      +
 Safety
+```
 
-Accessibility
+است.
 
-Respect
+هرکدام باید کاری را انجام دهند که در آن بهترین هستند.
 
-Honesty
+AI می‌تواند به شخصی‌سازی و دسترسی سریع کمک کند.
 
-Hope"
+متخصصان می‌توانند تجربه و دانش حرفه‌ای ارائه دهند.
 
+انسان‌ها می‌توانند همدلی و درک واقعی ایجاد کنند.
 
+و سیستم‌های Safety باید از کاربران محافظت کنند.
 
-## Long-Term Vision: 
-"Build the world's most trusted emotional support platform."
+---
 
+# 5. Professional Network
 
+در آینده Sky می‌تواند شبکه‌ای از متخصصان تأییدشده ایجاد کند.
 
-## Success: 
-"Sky is successful when
+روان‌شناسان و متخصصان سلامت روان می‌توانند بخشی از زمان خود را به صورت داوطلبانه یا با مدل‌های همکاری مختلف در اختیار کاربران قرار دهند.
 
-People feel heard.
-People return because they trust the platform.
-Professionals enjoy helping.
-Users recommend Sky to friends."
+این شبکه نباید به یک سیستم تبلیغاتی تبدیل شود.
 
+هدف اصلی آن افزایش دسترسی افراد به راهنمایی حرفه‌ای است.
+
+---
+
+# 6. Personalized Support
+
+در آینده Sky می‌تواند تجربه هر فرد را با توجه به وضعیت همان لحظه شخصی‌سازی کند.
+
+برای مثال:
+
+```text
+User
+ ↓
+Emotional State
+ ↓
+Context
+ ↓
+Preferences
+ ↓
+Safe Support
+ ↓
+Content / Exercise / Human Response
+```
+
+اما شخصی‌سازی نباید به معنی جمع‌آوری بی‌دلیل اطلاعات شخصی باشد.
+
+اصل:
+
+> Personalize with less data, not more data.
+
+---
+
+# 7. A Global Safe Space
+
+Sky در بلندمدت می‌تواند از یک پروژه کوچک به یک فضای جهانی تبدیل شود.
+
+افراد مختلف از فرهنگ‌ها، زبان‌ها و شرایط متفاوت بتوانند از آن استفاده کنند.
+
+اما هویت اصلی Sky نباید تغییر کند:
+
+> A quiet place to feel a little less alone.
+
+---
+
+# 8. Success
+
+موفقیت Sky فقط با تعداد نصب‌ها یا تعداد کاربران اندازه‌گیری نمی‌شود.
+
+موفقیت واقعی زمانی اتفاق می‌افتد که بتوانیم ببینیم:
+
+* کاربران در لحظه‌های سخت به Sky مراجعه می‌کنند.
+* افراد بدون ترس از قضاوت از آن استفاده می‌کنند.
+* کاربران احساس می‌کنند شنیده شده‌اند.
+* محتوای Sky واقعاً مفید است.
+* متخصصان می‌توانند به شکل امن کمک کنند.
+* کاربران بعد از Session احساس بهتری دارند.
+
+---
+
+# 9. Long-Term Vision
+
+در بلندمدت، Sky می‌تواند به یک اکوسیستم حمایت روانی تبدیل شود:
+
+```text
+                         SKY
+                          │
+          ┌───────────────┼───────────────┐
+          │               │               │
+          ▼               ▼               ▼
+      Self Help      Human Support    Professional
+          │               │               │
+          └───────────────┼───────────────┘
+                          │
+                          ▼
+                        Safety
+                          │
+                          ▼
+                    Better Wellbeing
+```
+
+اما حتی در این مقیاس، هدف اصلی تغییر نمی‌کند.
+
+---
+
+# 10. The Ultimate Goal
+
+ما نمی‌خواهیم Sky بزرگ‌ترین اپلیکیشن سلامت روان دنیا باشد.
+
+ما می‌خواهیم وقتی یک نفر در یک شب سخت، گوشی خود را برمی‌دارد و نمی‌داند با احساساتش چه کار کند، یکی از اولین چیزهایی که به ذهنش می‌رسد این باشد:
+
+> **Sky.**
+
+و وقتی چند دقیقه بعد از آن خارج می‌شود، بتواند با خودش بگوید:
+
+> **«یکم بهترم.»**
+
+این همان چیزی است که Sky برای آن ساخته می‌شود.

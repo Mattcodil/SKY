@@ -1,308 +1,670 @@
-# Sky Tech Stack
+# Sky — Tech Stack
 
-## Overview
+## 1. Technology Philosophy
 
-Sky is designed as a scalable platform consisting of:
+Sky باید با تکنولوژی‌هایی ساخته شود که:
 
-- Mobile application
-- Web application
-- Backend API
-- Database
-- Administration panel
+* توسعه سریع داشته باشند.
+* برای یک تیم کوچک مناسب باشند.
+* هزینه اولیه کمی داشته باشند.
+* قابلیت توسعه در آینده را داشته باشند.
+* Android، iOS و Web را پوشش دهند.
+* نگهداری آنها نسبتاً ساده باشد.
 
-The technology choices focus on:
+اصل اصلی:
 
-- Developer productivity
-- Scalability
-- Security
-- Maintainability
+> **Build simple. Scale when necessary.**
+
+ما نباید از روز اول معماری بسیار پیچیده‌ای بسازیم.
 
 ---
 
-# Frontend
+# 2. Overall Stack
 
-## Mobile Application
+```text
+                    SKY
+                     │
+        ┌────────────┼────────────┐
+        │            │            │
+      Mobile         Web        Admin
+        │            │            │
+   React Native     React       React
+      Expo          Next.js     Next.js
+        │            │            │
+        └────────────┼────────────┘
+                     │
+                   REST API
+                     │
+                  Backend
+                     │
+                 Node.js
+                 TypeScript
+                     │
+                 Express
+                     │
+                  Prisma
+                     │
+                PostgreSQL
+```
 
-Technology:
+---
 
-React Native + Expo
+# 3. Mobile
 
-Language:
+## React Native
 
+Sky Mobile با React Native ساخته می‌شود.
+
+دلیل:
+
+* Android و iOS با یک Codebase
+* اکوسیستم بزرگ
+* مناسب برای MVP
+* توسعه سریع
+* قابلیت استفاده مجدد از منطق برنامه
+
+---
+
+## Expo
+
+برای مدیریت پروژه React Native از Expo استفاده می‌کنیم.
+
+مزایا:
+
+* Development ساده‌تر
+* Build راحت‌تر
+* مدیریت Native dependencies
+* مناسب برای شروع سریع
+* پشتیبانی مناسب از Android و iOS
+
+### Technology
+
+```text
+React Native
++
+Expo
++
 TypeScript
-
-Reason:
-
-- Single codebase for Android and iOS
-- Fast development
-- Large ecosystem
-- Easy future maintenance
+```
 
 ---
 
-## Web Application
+# 4. Web
 
-Technology:
+نسخه Web با:
 
+```text
 Next.js
-
-Language:
-
++
+React
++
 TypeScript
+```
 
-Reason:
+ساخته می‌شود.
 
-- Server-side rendering
-- Good SEO
-- Shared knowledge with React Native
-- Scalable architecture
+Web باید تجربه‌ای مشابه Mobile داشته باشد اما دقیقاً Copy موبایل نباشد.
 
 ---
 
-# Backend
+# 5. Styling
 
-Technology:
+برای Mobile:
 
-Node.js + Express
+```text
+React Native StyleSheet
+```
 
-Language:
+و در صورت نیاز:
 
-TypeScript
+```text
+NativeWind
+```
 
-Architecture:
+برای Web:
 
-Modular Monolith (initially)
+```text
+Tailwind CSS
+```
 
-Reason:
+هدف:
 
-- Fast development
-- Easy scaling
-- Simple maintenance
-
-Future:
-
-Can evolve into microservices if needed.
+* Consistent Design
+* Responsive UI
+* Maintainable Styles
 
 ---
 
-# Database
+# 6. Backend
 
-Primary Database:
+Backend با:
 
+```text
+Node.js
++
+TypeScript
++
+Express
+```
+
+ساخته می‌شود.
+
+Express در نسخه اول به دلیل سادگی و سرعت توسعه انتخاب می‌شود.
+
+اگر پروژه در آینده به پیچیدگی بسیار بیشتری برسد، امکان مهاجرت یا استفاده از معماری‌های ساختاریافته‌تر وجود دارد.
+
+---
+
+# 7. API
+
+ارتباط Client و Backend در نسخه اول از طریق:
+
+```text
+REST API
+```
+
+انجام می‌شود.
+
+مثال:
+
+```text
+POST /api/session
+POST /api/check-in
+POST /api/messages
+GET  /api/content
+POST /api/report
+```
+
+در آینده در صورت نیاز می‌توان WebSocket را برای قابلیت‌های Real-time اضافه کرد.
+
+---
+
+# 8. Database
+
+Database اصلی:
+
+```text
 PostgreSQL
+```
 
-Reason:
+دلایل:
 
-- Reliable relational database
-- Strong data consistency
-- Suitable for users, relationships, messages, and permissions
+* Open Source
+* قابل اعتماد
+* مناسب برای داده‌های رابطه‌ای
+* مناسب برای کاربران، Sessionها، پیام‌ها، محتوا و Reports
+* قابلیت Scale شدن
 
-ORM:
+---
 
+# 9. ORM
+
+برای ارتباط Backend با PostgreSQL:
+
+```text
 Prisma
+```
+
+استفاده می‌شود.
+
+مزایا:
+
+* Type Safety
+* Migration
+* Developer Experience خوب
+* مناسب برای TypeScript
 
 ---
 
-# Real-Time Communication
+# 10. Current Backend Structure
+
+```text
+backend/
+│
+├── src/
+│   │
+│   ├── app.ts
+│   ├── server.ts
+│   │
+│   ├── config/
+│   │
+│   ├── middleware/
+│   │
+│   ├── modules/
+│   │   ├── sessions/
+│   │   ├── emotions/
+│   │   ├── conversations/
+│   │   ├── content/
+│   │   ├── professionals/
+│   │   ├── safety/
+│   │   └── reports/
+│   │
+│   └── utils/
+│
+├── prisma/
+│   └── schema.prisma
+│
+├── package.json
+├── tsconfig.json
+└── nodemon.json
+```
+
+---
+
+# 11. Environment Variables
+
+اطلاعات حساس نباید داخل Source Code قرار بگیرند.
+
+برای مثال:
+
+```env
+DATABASE_URL=
+PORT=5000
+NODE_ENV=development
+```
+
+فایل:
+
+```text
+.env
+```
+
+نباید در Git commit شود.
+
+در Git باید:
+
+```text
+.env.example
+```
+
+وجود داشته باشد.
+
+---
+
+# 12. Docker
+
+برای محیط Development از Docker استفاده می‌کنیم.
+
+در نسخه فعلی:
+
+```text
+Docker
++
+PostgreSQL
+```
+
+استفاده می‌شود.
+
+ساختار:
+
+```text
+docker/
+└── docker-compose.yml
+```
+
+هدف:
+
+> همه اعضای تیم بتوانند Backend و Database را با کمترین تنظیمات اجرا کنند.
+
+---
+
+# 13. Authentication
+
+Sky در نسخه اول:
+
+> **Anonymous First**
+
+است.
+
+بنابراین Authentication کلاسیک از ابتدا اجباری نیست.
+
+برای Anonymous Session می‌توان از:
+
+```text
+Session ID
+```
+
+استفاده کرد.
+
+در آینده برای کاربران ثبت‌نام‌شده می‌توان اضافه کرد:
+
+* Email Authentication
+* OAuth
+* Passkeys
+
+اما این موارد در MVP اولویت ندارند.
+
+---
+
+# 14. AI Layer
+
+AI بخش مهمی از Sky خواهد بود، اما نباید از ابتدا تمام سیستم را به AI وابسته کنیم.
+
+AI می‌تواند در آینده برای:
+
+* Understanding user context
+* Content recommendation
+* Summarization
+* Support responses
+* Safety classification
+* Personalization
+
+استفاده شود.
+
+اما:
+
+> **AI must never pretend to be a licensed mental-health professional.**
+
+---
+
+# 15. Content System
+
+محتوای Sky باید از Backend مدیریت شود.
+
+Content Types:
+
+```text
+Video
+Audio
+Article
+Exercise
+Professional Advice
+```
+
+هر Content می‌تواند Metadata داشته باشد:
+
+```text
+title
+description
+category
+emotion
+duration
+language
+safetyLevel
+source
+```
+
+---
+
+# 16. Professional System
+
+برای متخصصان یک سیستم جداگانه در Backend وجود خواهد داشت.
+
+اطلاعات مهم:
+
+```text
+Professional
+├── Identity
+├── Qualification
+├── License
+├── Verification
+├── Availability
+└── Response History
+```
+
+اطلاعات حساس متخصص نباید به صورت عمومی در اختیار کاربران قرار گیرد.
+
+---
+
+# 17. Admin
+
+پنل Admin برای مدیریت:
+
+* Content
+* Reports
+* Professionals
+* Users
+* Safety Events
+
+ساخته می‌شود.
 
 Technology:
 
-Socket.IO
-
-Usage:
-
-- Chat
-- Notifications
-- Real-time responses
-
----
-
-# Authentication
-
-Technology:
-
-JWT Authentication
-
-Features:
-
-- Access Token
-- Refresh Token
-- Secure password hashing
-- Role-based permissions
-
-Roles:
-
-- User
-- Volunteer
-- Professional
-- Admin
-
----
-
-# File Storage
-
-Technology:
-
-Cloud Storage
-
-Possible providers:
-
-- AWS S3
-- Cloudinary
-
-Usage:
-
-- Profile images
-- Attachments
-- Media files
-
----
-
-# Push Notifications
-
-Technology:
-
-Firebase Cloud Messaging (FCM)
-
-Usage:
-
-- New responses
-- Important updates
-- User reminders
-
----
-
-# AI Integration
-
-Future Component:
-
-Responsible AI Assistant
-
-Possible technologies:
-
-- Large Language Models API
-- Custom safety layer
-- Content moderation system
-
-Important:
-
-AI will support users but will not replace mental health professionals.
-
----
-
-# Admin Panel
-
-Technology:
-
+```text
 Next.js
-
-Features:
-
-- User management
-- Content moderation
-- Professional verification
-- Reports management
-- Analytics
++
+React
++
+TypeScript
+```
 
 ---
 
-# Development Tools
-
-Version Control:
-
-Git + GitHub
-
-Code Quality:
-
-- ESLint
-- Prettier
-
-Documentation:
-
-- Markdown
-- API documentation
-
-API Testing:
-
-- Postman
-
----
-
-# Deployment
+# 18. Testing
 
 Backend:
 
-Cloud hosting platform
-
-Examples:
-
-- AWS
-- Render
-- Railway
-
-Database:
-
-Managed PostgreSQL
+```text
+Unit Tests
+Integration Tests
+API Tests
+```
 
 Mobile:
 
-- Google Play Store
-- Apple App Store
-
-Web:
-
-Vercel
-
----
-
-# Security Principles
-
-Sky follows:
-
-- Privacy by design
-- Data encryption
-- Secure authentication
-- Minimal data collection
-- Access control
-- Safe content handling
-
----
-
-# Initial Architecture
-
-```
-Mobile App
-     |
-     |
-     API
-     |
-     |
-Node.js Backend
-     |
-     |
-PostgreSQL Database
-
-
-Web App
-     |
-     |
-Same Backend API
-
-
-Admin Panel
-     |
-     |
-Admin API
+```text
+Component Tests
+User Flow Tests
 ```
 
+در نسخه اولیه تمرکز اصلی روی:
+
+> Critical User Flows
+
+خواهد بود.
+
 ---
 
-# Development Philosophy
+# 19. Code Quality
 
-Build simple first.
+اصول:
 
-Measure real user needs.
+* TypeScript Strict Mode
+* ESLint
+* Prettier
+* Clear module boundaries
+* Meaningful naming
+* Small functions
+* No unnecessary dependencies
 
-Improve continuously.
+---
 
-Avoid unnecessary complexity.
+# 20. Version Control
+
+Git استفاده می‌شود.
+
+ساختار Repository:
+
+```text
+Sky_Project/
+│
+├── backend/
+├── mobile/
+├── web/
+├── admin/
+├── docs/
+└── docker/
+```
+
+Branchهای اولیه:
+
+```text
+main
+develop
+feature/*
+fix/*
+```
+
+---
+
+# 21. Deployment — Future
+
+در زمان MVP می‌توان از سرویس‌های ساده و کم‌هزینه استفاده کرد.
+
+معماری:
+
+```text
+Mobile
+   │
+Web ───────► API
+              │
+              ▼
+           Backend
+              │
+              ▼
+         PostgreSQL
+```
+
+بعداً می‌توان Infrastructure را بر اساس رشد واقعی پروژه تغییر داد.
+
+---
+
+# 22. Monitoring
+
+در آینده باید سیستم‌هایی برای:
+
+* Error Tracking
+* API Monitoring
+* Performance
+* Database Monitoring
+* Safety Events
+
+اضافه شوند.
+
+---
+
+# 23. Security Principles
+
+به دلیل ماهیت حساس Sky:
+
+* HTTPS
+* Secure Headers
+* Input Validation
+* Rate Limiting
+* Authentication برای بخش‌های حساس
+* Authorization
+* Encryption
+* Secure Session Management
+* Secrets Management
+* Audit Logs
+
+باید در معماری لحاظ شوند.
+
+---
+
+# 24. Privacy Principles
+
+Sky باید Privacy-by-Design داشته باشد.
+
+اصول:
+
+```text
+Collect Less
+      ↓
+Store Less
+      ↓
+Protect Strongly
+      ↓
+Delete When No Longer Needed
+```
+
+اطلاعاتی که برای عملکرد محصول ضروری نیستند نباید صرفاً به دلیل امکان جمع‌آوری شوند.
+
+---
+
+# 25. MVP Technology Summary
+
+```text
+Mobile
+React Native
+Expo
+TypeScript
+
+Web
+Next.js
+React
+TypeScript
+Tailwind CSS
+
+Backend
+Node.js
+Express
+TypeScript
+
+Database
+PostgreSQL
+
+ORM
+Prisma
+
+Infrastructure
+Docker
+
+Version Control
+Git
+
+AI
+Optional / Gradual Integration
+```
+
+---
+
+# 26. Technology Decision Principle
+
+هر تکنولوژی جدید باید حداقل یکی از این مشکلات را حل کند:
+
+1. سرعت توسعه
+2. امنیت
+3. قابلیت نگهداری
+4. تجربه کاربری
+5. مقیاس‌پذیری
+
+اگر یک تکنولوژی فقط پروژه را پیچیده‌تر کند و مشکل واقعی را حل نکند، وارد Sky نمی‌شود.
+
+> **Complexity is a cost.**
+
+---
+
+# 27. Final Stack
+
+نسخه اولیه Sky با این Stack ساخته می‌شود:
+
+```text
+┌─────────────────────────────┐
+│          MOBILE             │
+│ React Native + Expo         │
+└──────────────┬──────────────┘
+               │
+┌──────────────▼──────────────┐
+│            WEB              │
+│ React + Next.js             │
+└──────────────┬──────────────┘
+               │
+               ▼
+        ┌─────────────┐
+        │ REST API    │
+        └──────┬──────┘
+               │
+        ┌──────▼──────┐
+        │ Node.js     │
+        │ TypeScript  │
+        │ Express     │
+        └──────┬──────┘
+               │
+        ┌──────▼──────┐
+        │   Prisma    │
+        └──────┬──────┘
+               │
+        ┌──────▼──────┐
+        │ PostgreSQL  │
+        └─────────────┘
+
+Infrastructure:
+Docker + Git
+```
+
+---
+
+## Core Principle
+
+> **Sky should be simple enough to build today and flexible enough to grow tomorrow.**

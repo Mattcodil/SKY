@@ -1,20 +1,22 @@
 import express from "express";
 import cors from "cors";
-import helmet from "helmet";
-
+import safetyRoutes from "./modules/safety/safety.route";
+import adminRoutes from "./modules/stories/admin.route";
+import sessionRoutes from "./modules/sessions/session.routes";
+import moodRoutes from "./modules/sessions/mood.routes";
+import storiesRoutes from "./modules/stories/routes/stories.routes";
 const app = express();
 
-app.use(cors());
-app.use(helmet());
+app.use(
+  cors({
+    origin: true,
+  })
+);
+
 app.use(express.json());
-
-
-app.get("/api/health", (req, res) => {
-    res.json({
-        status: "ok",
-        message: "Sky backend is running 🚀"
-    });
-});
-
-
+app.use("/api/admin", adminRoutes);
+app.use("/api/session", sessionRoutes);
+app.use("/api/check-in", moodRoutes);
+app.use("/api/stories", storiesRoutes);
+app.use("/api/safety", safetyRoutes);
 export default app;

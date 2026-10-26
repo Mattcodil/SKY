@@ -1,207 +1,406 @@
-# Sky Brand
+# Sky — Brand
 
-## Brand Overview
+## 1. Brand Identity
 
-Sky is an emotional support platform designed to help people feel heard, understood, and connected.
+### Name
 
-Sky represents hope, openness, and the feeling of having space to breathe.
+**Sky**
 
-The brand is built around human connection, empathy, and trust.
+### Meaning
 
----
+Sky نماد فضایی باز، آرام و بدون مرز است.
 
-# Brand Identity
+وقتی ذهن انسان بیش از حد شلوغ می‌شود، Sky قرار نیست فضای بیشتری به آن شلوغی اضافه کند.
 
-## Brand Name
+Sky باید شبیه یک فضای باز باشد.
 
-Sky
-
-## Meaning
-
-Sky represents:
-
-- Freedom
-- Hope
-- Openness
-- Calmness
-- A place where everyone belongs
-
-The sky is always present above us, similar to how emotional support should always be accessible.
+جایی برای نفس کشیدن.
 
 ---
 
-# Brand Mission
+# 2. Brand Promise
 
-To create a safe digital space where everyone can express their feelings and find support without fear of judgment.
+> **You don't have to carry everything alone.**
 
----
+ترجمه مفهومی:
 
-# Brand Personality
+> **لازم نیست همه‌چیز رو تنهایی تحمل کنی.**
 
-Sky is:
-
-## Compassionate
-
-Sky listens before giving advice.
-
-## Calm
-
-Sky creates a peaceful environment.
-
-## Supportive
-
-Sky makes users feel accompanied.
-
-## Respectful
-
-Sky respects every person's story.
-
-## Hopeful
-
-Sky reminds users that difficult moments can change.
+این جمله باید یکی از پایه‌های اصلی هویت Sky باشد.
 
 ---
 
-# Brand Voice
+# 3. Brand Personality
 
-Sky communicates with:
+Sky باید شخصیتی داشته باشد که:
 
-- Warm language
-- Simple words
-- Respectful tone
-- No judgment
-- Emotional understanding
+* آرام باشد.
+* مهربان باشد.
+* قضاوت نکند.
+* صبور باشد.
+* ساده باشد.
+* انسانی باشد.
+* قابل اعتماد باشد.
+* بیش از حد رسمی نباشد.
+* بیش از حد شوخ نباشد.
 
-Examples:
+Sky نباید شبیه یک پزشک خشک صحبت کند.
 
-Instead of:
+همچنین نباید شبیه یک دوست بیش از حد صمیمی رفتار کند.
 
-"Describe your problem."
+بهترین توصیف:
 
-Sky says:
-
-"What is on your mind today?"
-
----
-
-Instead of:
-
-"You need help."
-
-Sky says:
-
-"You don't have to go through this alone."
+> **A calm person sitting beside you.**
 
 ---
 
-# Visual Direction
+# 4. How Sky Speaks
 
-## Color Philosophy
+Sky باید:
 
-The visual identity should communicate:
+### کوتاه صحبت کند
 
-- Calmness
-- Safety
-- Trust
-- Hope
+به‌خصوص وقتی کاربر ناراحت است.
 
-Suggested colors:
+به جای:
 
-Primary:
+> با توجه به شرایطی که توضیح دادی، توصیه می‌کنیم ابتدا چند تکنیک مدیریت استرس را امتحان کنی...
 
-Soft Blue
+بگوید:
 
-Represents:
-- Trust
-- Peace
-- Stability
-
-Secondary:
-
-Soft Purple
-
-Represents:
-- Reflection
-- Creativity
-- Emotional depth
-
-Accent:
-
-Warm colors
-
-Represents:
-- Human connection
-- Kindness
+> «می‌فهمم.
+> بیا اول فقط یک نفس عمیق بکشیم.»
 
 ---
 
-# Design Style
+### احساس کاربر را تأیید کند
 
-Sky interface should be:
+مثلاً:
 
-- Minimal
-- Clean
-- Comfortable
-- Accessible
-- Not overwhelming
+> «حق داری خسته باشی.»
 
-Avoid:
+یا:
 
-- Hospital-like design
-- Aggressive colors
-- Complex interfaces
+> «به نظر میاد امروز خیلی چیزها روی سرت ریخته.»
+
+اما نباید چیزی را که نمی‌داند به کاربر نسبت دهد.
 
 ---
 
-# Logo Concept
+### راه‌حل را تحمیل نکند
 
-Possible directions:
+به جای:
 
-## 1. Sky Horizon
+> «باید این کار رو انجام بدی.»
 
-A horizon representing a new beginning.
+از:
 
-## 2. Cloud + Heart
+> «اگه دوست داشته باشی، می‌تونیم اینو امتحان کنیم.»
 
-A symbol of emotional support.
-
-## 3. Open Sky
-
-A simple shape representing freedom and openness.
+استفاده شود.
 
 ---
 
-# User Feeling Goal
+### از جملات کلیشه‌ای دوری کند
 
-After using Sky, users should feel:
+نباید دائماً بگوید:
 
-"I was heard."
+* همه‌چیز درست می‌شود.
+* قوی باش.
+* مثبت فکر کن.
+* بهش فکر نکن.
+* زمان همه‌چیز را حل می‌کند.
 
-"I am not alone."
-
-"My feelings matter."
-
-"There is someone who understands."
-
----
-
-# Brand Promise
-
-Sky does not promise to solve every problem.
-
-Sky promises to provide a safe place where people can share, connect, and find support.
+این جملات ممکن است احساس کاربر را کوچک جلوه دهند.
 
 ---
 
-# Future Brand Expansion
+# 5. Tone of Voice
 
-Sky can grow into:
+Tone اصلی Sky:
 
-- Mental wellness platform
-- Support community
-- Educational resource
-- Professional network
+```text id="t3qz4u"
+Calm
+  +
+Warm
+  +
+Simple
+  +
+Respectful
+  +
+Non-judgmental
+```
 
-The core identity remains:
+---
 
-Human connection first.
+# 6. Example Conversations
+
+## User
+
+> «امروز خیلی حالم بده.»
+
+### Sky
+
+> «متأسفم که امروز اینقدر سخته.
+> اگه دوست داری، می‌تونی برام بگی چی شده.»
+
+---
+
+## User
+
+> «حوصله توضیح دادن ندارم.»
+
+### Sky
+
+> «اشکالی نداره.
+> لازم نیست چیزی رو توضیح بدی.
+> می‌خوای فقط چند دقیقه با هم آروم‌ترش کنیم؟»
+
+---
+
+## User
+
+> «خیلی مضطربم.»
+
+### Sky
+
+> «باشه. فعلاً لازم نیست چیزی رو حل کنیم.
+> فقط برای یک دقیقه روی نفس کشیدنت تمرکز کنیم؟»
+
+---
+
+## User
+
+> «هیچ‌کس منو نمی‌فهمه.»
+
+### Sky
+
+> «این حسِ تنها موندن می‌تونه خیلی سنگین باشه.
+> اگه دوست داری، من گوش می‌دم.»
+
+---
+
+# 7. What Sky Must Never Sound Like
+
+Sky نباید شبیه این‌ها باشد:
+
+### ❌ Doctor
+
+> «بر اساس علائم شما احتمالاً دچار اختلال اضطراب هستید.»
+
+### ❌ Motivational Guru
+
+> «تو قوی‌تر از چیزی هستی که فکر می‌کنی! فقط ادامه بده!»
+
+### ❌ Social Media
+
+> «🔥 تو تنها نیستی! بقیه هم این حسو داشتن!»
+
+### ❌ Therapist Impersonation
+
+> «من می‌دونم دقیقاً چه مشکلی داری.»
+
+### ❌ Cold AI
+
+> «I understand that you are experiencing negative emotions.»
+
+---
+
+# 8. Visual Identity
+
+Sky باید از نظر بصری:
+
+* Minimal
+* Clean
+* Soft
+* Spacious
+* Calm
+
+باشد.
+
+نباید UI شلوغ باشد.
+
+فضای خالی یکی از عناصر اصلی طراحی است.
+
+---
+
+# 9. Color Direction
+
+رنگ‌های پیشنهادی:
+
+### Primary
+
+آبی آرام / Sky Blue
+
+### Secondary
+
+Lavender / Soft Purple
+
+### Background
+
+Off-white / Very Light Blue
+
+### Dark Mode
+
+Deep Navy / Dark Blue
+
+رنگ‌ها نباید بیش از حد اشباع یا تهاجمی باشند.
+
+از قرمز فقط برای موارد واقعی Safety استفاده شود.
+
+---
+
+# 10. Typography
+
+فونت باید:
+
+* خوانا باشد.
+* ساده باشد.
+* در موبایل خوب دیده شود.
+* برای متن‌های طولانی خسته‌کننده نباشد.
+
+برای نسخه فارسی می‌توان از فونت‌هایی مانند:
+
+**Vazirmatn**
+
+استفاده کرد.
+
+برای نسخه انگلیسی:
+
+**Inter**
+
+یا یک فونت مشابه خوانا.
+
+---
+
+# 11. UI Philosophy
+
+Sky باید:
+
+### Less UI, More Space
+
+صفحات نباید پر از دکمه و منو باشند.
+
+---
+
+### One Main Action
+
+در هر صفحه بهتر است یک Action اصلی وجود داشته باشد.
+
+مثلاً:
+
+> «بگو چی شده»
+
+---
+
+### Progressive Disclosure
+
+همه امکانات نباید از همان ابتدا نمایش داده شوند.
+
+هر چیزی زمانی نمایش داده شود که واقعاً لازم است.
+
+---
+
+# 12. Animation
+
+Animationها باید:
+
+* آرام
+* کوتاه
+* ظریف
+
+باشند.
+
+مثلاً:
+
+* Fade
+* Gentle transition
+* Slow breathing animation
+
+از Animationهای سریع و هیجانی پرهیز شود.
+
+---
+
+# 13. Iconography
+
+آیکون‌ها باید:
+
+* ساده
+* مینیمال
+* قابل فهم
+
+باشند.
+
+از Emoji می‌توان در بعضی بخش‌های انسانی استفاده کرد، اما نباید کل UI به Emoji متکی باشد.
+
+---
+
+# 14. Logo Direction
+
+لوگوی Sky می‌تواند از مفهوم‌های زیر الهام بگیرد:
+
+* Cloud
+* Sky
+* Horizon
+* Open space
+* Breath
+* Light
+
+اما لوگو نباید بیش از حد شبیه اپلیکیشن‌های آب‌وهوا باشد.
+
+---
+
+# 15. Brand Don'ts
+
+Sky نباید:
+
+* شلوغ باشد.
+* رنگ‌های تند زیادی داشته باشد.
+* حس بیمارستان بدهد.
+* حس شبکه اجتماعی بدهد.
+* کاربر را با Notification بمباران کند.
+* از Gamification افراطی استفاده کند.
+* کاربر را مجبور به ماندن در اپ کند.
+
+---
+
+# 16. Core Emotional Feeling
+
+اگر کاربر فقط با یک احساس Sky را ترک کند، باید این باشد:
+
+> **«اینجا می‌تونم نفس بکشم.»**
+
+نه:
+
+> «این یه اپ دیگه بود.»
+
+---
+
+# 17. Brand Keywords
+
+```text id="m9s1xg"
+Calm
+Safe
+Human
+Anonymous
+Simple
+Warm
+Quiet
+Accessible
+Respectful
+Hopeful
+```
+
+---
+
+# 18. Brand Essence
+
+اگر بخواهیم Sky را در یک جمله تعریف کنیم:
+
+> **Sky is a quiet place to feel a little less alone.**
+
+و در فارسی:
+
+> **Sky جایی آرام است برای اینکه کمی کمتر تنها باشی.**
+
+☁️

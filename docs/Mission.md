@@ -1,60 +1,65 @@
-# Sky Mission
+# Sky — Mission
 
-## Mission Statement
+## Our Mission
 
-Sky exists to make emotional support accessible to everyone.
+ماموریت Sky این است که در لحظه‌هایی که افراد احساس تنهایی، فشار، اضطراب یا ناراحتی می‌کنند، یک فضای امن، ساده و در دسترس برای آنها فراهم کند.
 
-We believe that no one should feel alone simply because they cannot afford professional help or are afraid of being judged.
+Sky به افراد اجازه می‌دهد بدون نیاز به ثبت‌نام اجباری یا افشای هویت واقعی، احساسات خود را بیان کنند، شنیده شوند و بر اساس شرایطشان به ابزارها، محتوا و حمایت مناسب دسترسی پیدا کنند.
 
-Our mission is to create a safe, respectful, and trustworthy platform where people can openly express their thoughts and emotions, receive compassionate support from their community, connect with verified mental health professionals when available, and benefit from responsible AI assistance that complements—never replaces—human care.
+---
 
-Sky is committed to protecting privacy, promoting empathy, and making emotional support available regardless of financial situation, location, or background.
+## What We Believe
+
+ما باور داریم که:
+
+> هیچ‌کس نباید فقط به دلیل نداشتن پول یا دسترسی به متخصص، مجبور باشد یک لحظه سخت را کاملاً تنها پشت سر بگذارد.
+
+ما همچنین باور داریم که همیشه لازم نیست یک مشکل را فوراً حل کنیم.
+
+گاهی اولین قدم فقط این است که:
+
+> **کسی حرفمان را بشنود.**
 
 ---
 
 ## What We Do
 
-We build technology that helps people:
+Sky تلاش می‌کند:
 
-- Express their emotions safely.
-- Feel heard without judgment.
-- Connect with supportive communities.
-- Reach verified mental health professionals.
-- Track and better understand their emotional well-being.
-- Find reliable mental health resources.
+* دسترسی به حمایت اولیه روانی را ساده‌تر کند.
+* تجربه‌ای ناشناس و کم‌فشار ایجاد کند.
+* ابزارها و فعالیت‌های ساده و قابل انجام ارائه دهد.
+* محتوای مفید و متناسب با شرایط کاربر پیشنهاد کند.
+* دسترسی به متخصصان تأییدشده را در آینده آسان‌تر کند.
+* از کاربران در برابر محتوای خطرناک و سوءاستفاده محافظت کند.
 
 ---
 
-## Our Principles
+## What We Don't Do
 
-### Human First
+Sky قرار نیست:
 
-Technology should support human connection, not replace it.
-
-### Privacy by Design
-
-Users deserve complete control over their personal information.
-
-### Safety
-
-User safety is our highest priority.
-
-### Accessibility
-
-Everyone deserves access to emotional support, regardless of income or location.
-
-### Trust
-
-We earn trust through honesty, transparency, and responsible design.
-
-### Continuous Improvement
-
-We listen to our users and improve Sky every day.
+* جایگزین روان‌شناس یا روان‌درمانی باشد.
+* بیماری روانی تشخیص دهد.
+* مشکلات پیچیده را با چند جمله حل‌شده فرض کند.
+* یک شبکه اجتماعی باشد.
+* کاربران را برای مدت طولانی در برنامه نگه دارد.
+* اطلاعات شخصی غیرضروری جمع‌آوری کند.
 
 ---
 
 ## Our Promise
 
-We cannot promise to solve every problem.
+هر ویژگی، تصمیم و تغییر در Sky باید یک سؤال را پاسخ دهد:
 
-But we promise that everyone who comes to Sky will find a space built with empathy, respect, privacy, and hope.
+> **آیا این کار واقعاً می‌تواند به انسانی که همین الان حال خوبی ندارد کمک کند؟**
+
+اگر پاسخ نه باشد، آن Feature احتمالاً جایی در Sky ندارد.
+
+---
+
+## Mission Statement
+
+> **Sky وجود دارد تا کمک کند آدم‌ها در سخت‌ترین چند دقیقه‌هایشان، کمی کمتر تنها باشند.**
+
+☁️

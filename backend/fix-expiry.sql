@@ -1,0 +1,1 @@
+ALTER TABLE "AnonymousSession" ALTER COLUMN "expiresAt" TYPE TIMESTAMPTZ USING "expiresAt" AT TIME ZONE 'UTC'; 
