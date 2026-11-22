@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+
+# environment variables (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# logs & OS/editor files
+*.log
+.DS_Store
+.windsurf/
+.vscode/*
+!.vscode/extensions.json
+
+# generated
+/backend/src/generated/prisma
