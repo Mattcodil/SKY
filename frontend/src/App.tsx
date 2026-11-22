@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import SafetyChatPage from "./pages/SafetyChatPage";
+import {
+  getStoredSessionId,
+  storeSessionId,
+  clearStoredSessionId,
+  isSessionGone,
+} from "./api/session";
 
 type Page =
   | "home"
@@ -170,39 +176,50 @@ function App() {
       setLoading(true);
       setError("");
 
-      // 1. Create anonymous session
-      const sessionResponse = await fetch(
-        `${API_URL}/session`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      if (!sessionResponse.ok) {
-        throw new Error("Could not create session");
-      }
-
-      const sessionData = await sessionResponse.json();
-
-      // 2. Send check-in
-      const checkInResponse = await fetch(
-        `${API_URL}/check-in`,
-        {
+      // 1 + 2. Reuse the device's session; create a new one only if
+      // none is stored or the stored one expired / was removed.
+      const sendCheckIn = (sessionId: string) =>
+        fetch(`${API_URL}/check-in`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            sessionId: sessionData.sessionId,
+            sessionId,
             emotion,
             intensity,
             message: message.trim() || null,
           }),
+        });
+
+      const createNewSession = async () => {
+        const sessionResponse = await fetch(
+          `${API_URL}/session`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+          }
+        );
+
+        if (!sessionResponse.ok) {
+          throw new Error("Could not create session");
         }
-      );
+
+        const sessionData = await sessionResponse.json();
+        storeSessionId(sessionData.sessionId);
+        return sessionData.sessionId as string;
+      };
+
+      let sessionId = getStoredSessionId() ?? (await createNewSession());
+      let checkInResponse = await sendCheckIn(sessionId);
+
+      if (isSessionGone(checkInResponse.status)) {
+        clearStoredSessionId();
+        sessionId = await createNewSession();
+        checkInResponse = await sendCheckIn(sessionId);
+      }
 
       const checkInData = await checkInResponse.json();
 
@@ -273,8 +290,6 @@ function App() {
           data.message || "ارسال تجربه انجام نشد."
         );
       }
-
-      console.log("Story submitted:", data);
 
       setShareSubmitted(true);
 

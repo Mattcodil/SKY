@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { prisma } from "../../config/prisma";
+import { SESSION_TTL_MS } from "./session.config";
 
 export const createAnonymousSession = async (
   _req: Request,
@@ -10,7 +11,7 @@ export const createAnonymousSession = async (
       await prisma.anonymousSession.create({
         data: {
           expiresAt: new Date(
-            Date.now() + 1000 * 60 * 60 * 24
+            Date.now() + SESSION_TTL_MS
           ),
         },
       });

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getStoredSessionId, storeSessionId } from "../api/session";
 import {
   analyzeSafety,
   createSession,
@@ -126,8 +127,16 @@ export default function SafetyChatPage() {
       return sessionId;
     }
 
+    const stored = getStoredSessionId();
+
+    if (stored) {
+      setSessionId(stored);
+      return stored;
+    }
+
     const result = await createSession();
 
+    storeSessionId(result.sessionId);
     setSessionId(result.sessionId);
 
     return result.sessionId;

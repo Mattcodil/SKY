@@ -6,6 +6,7 @@ import adminRoutes from "./modules/stories/admin.route";
 import sessionRoutes from "./modules/sessions/session.routes";
 import moodRoutes from "./modules/sessions/mood.routes";
 import storiesRoutes from "./modules/stories/routes/stories.routes";
+import contentFeedbackRoutes from "./modules/content/content.feedback.route";
 import { requireAdmin } from "./middleware/admin-auth";
 import { rateLimit } from "./middleware/rate-limit";
 import { errorHandler } from "./middleware/error-handler";
@@ -52,6 +53,7 @@ app.use("/api/admin", requireAdmin, adminRoutes);
 app.use("/api/session", writeLimiter, sessionRoutes);
 app.use("/api/check-in", writeLimiter, moodRoutes);
 app.use("/api/stories", storiesRoutes);
+app.use("/api/content", writeLimiter, contentFeedbackRoutes);
 app.use("/api/safety", writeLimiter, safetyRoutes);
 
 app.use((_req, res) => {

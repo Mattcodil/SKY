@@ -1,4 +1,5 @@
 import { debugLog } from "../../utils/logger";
+import { SESSION_TTL_MS } from "./session.config";
 import { Request, Response } from "express";
 import { prisma } from "../../config/prisma";
 import { recommendContent } from "../content/content.service";
@@ -344,6 +345,11 @@ export const createMoodCheckIn = async (
 
         data: {
           lastSeenAt: new Date(),
+
+          // Sliding expiry: an active user keeps their history.
+          expiresAt: new Date(
+            Date.now() + SESSION_TTL_MS
+          ),
 
           safetyMonitoringMode:
             newMonitoringMode,
