@@ -1139,3 +1139,46 @@ input:focus-visible {
   background: #fff0f0;
   color: #8b2d2d;
 }
+/* ---- result cards: spacing + feedback ---- */
+.section-heading {
+  gap: 10px;
+}
+
+.feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.feedback button {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.feedback button:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.feedback button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.feedback-thanks,
+.feedback-error {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.feedback-error {
+  color: #d64545;
+}

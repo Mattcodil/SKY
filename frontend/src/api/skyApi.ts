@@ -183,3 +183,25 @@ export async function analyzeSafety(
 
   return result as SafetyAnalyzeResponse;
 }
+/**
+ * Tell the backend whether a recommended item helped.
+ * One answer per session per item; sending again overwrites it.
+ */
+export async function sendContentFeedback(
+  contentId: string,
+  sessionId: string,
+  helpful: boolean
+): Promise<void> {
+  const response = await fetch(
+    `${API_BASE_URL}/content/${encodeURIComponent(contentId)}/feedback`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId, helpful }),
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Could not send feedback");
+  }
+}

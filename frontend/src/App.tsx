@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import SafetyChatPage from "./pages/SafetyChatPage";
+import FeedbackButtons from "./components/FeedbackButtons";
+import {
+  labelForContentType,
+  labelForSafetyLevel,
+} from "./labels";
 import {
   getStoredSessionId,
   storeSessionId,
@@ -655,7 +660,7 @@ if (page === "safety-chat") {
               <strong
                 className={`safety-level ${response.safety.level.toLowerCase()}`}
               >
-                {response.safety.level}
+                {labelForSafetyLevel(response.safety.level)}
               </strong>
             </div>
 
@@ -698,7 +703,7 @@ if (page === "safety-chat") {
                     key={content.id}
                   >
                     <span className="content-type">
-                      {content.type}
+                      {labelForContentType(content.type)}
                     </span>
 
                     <h2>{content.title}</h2>
@@ -717,6 +722,8 @@ if (page === "safety-chat") {
                         مشاهده محتوا
                       </a>
                     )}
+
+                    <FeedbackButtons contentId={content.id} />
                   </article>
                 ))}
               </div>
