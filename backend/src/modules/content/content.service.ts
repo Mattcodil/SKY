@@ -1,3 +1,4 @@
+import { debugLog } from "../../utils/logger";
 import { prisma } from "../../config/prisma";
 import {
   SafetyLevel,
@@ -28,7 +29,7 @@ const allowedSafetyLevels: SafetyLevel[] =
       ? ["NORMAL", "ELEVATED"]
       : ["NORMAL"];
       
-  console.log("SAFETY DEBUG:", {
+  debugLog("SAFETY DEBUG:", {
     userSafetyLevel: safetyLevel,
     allowedSafetyLevels,
   });
