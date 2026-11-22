@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b8def"/>
+      <stop offset="1" stop-color="#a9c8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#g)"/>
+  <!-- soft cloud + sun: calm "sky" mark, safe-zone friendly for maskable icons -->
+  <circle cx="330" cy="205" r="62" fill="#fff6d6"/>
+  <g fill="#ffffff">
+    <circle cx="205" cy="318" r="64"/>
+    <circle cx="272" cy="292" r="80"/>
+    <circle cx="344" cy="322" r="58"/>
+    <rect x="160" y="318" width="238" height="62" rx="31"/>
+  </g>
+</svg>

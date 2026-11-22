@@ -1,3 +1,5 @@
+import { debugLog } from "../../utils/logger";
+import { SESSION_TTL_MS } from "./session.config";
 import { Request, Response } from "express";
 import { prisma } from "../../config/prisma";
 import { recommendContent } from "../content/content.service";
@@ -56,15 +58,15 @@ export const createMoodCheckIn = async (
       message,
     } = req.body;
 
-    console.log(
+    debugLog(
       "========== CHECK-IN START =========="
     );
 
-    console.log(
+    debugLog(
       "CHECK-IN CONTROLLER HIT"
     );
 
-    console.log("REQUEST DATA", {
+    debugLog("REQUEST DATA", {
       sessionId,
       emotion,
       state,
@@ -122,7 +124,7 @@ export const createMoodCheckIn = async (
         },
       });
 
-    console.log("SESSION QUERY RESULT", {
+    debugLog("SESSION QUERY RESULT", {
       found: !!session,
       sessionId,
       expiresAt: session?.expiresAt,
@@ -156,7 +158,7 @@ export const createMoodCheckIn = async (
       !!expiresAt &&
       expiresAt.getTime() <= now.getTime();
 
-    console.log("SESSION EXPIRY DEBUG", {
+    debugLog("SESSION EXPIRY DEBUG", {
       sessionId,
       expiresAt,
       now,
@@ -178,7 +180,7 @@ export const createMoodCheckIn = async (
     });
 
     if (expired) {
-      console.log(
+      debugLog(
         "SESSION EXPIRED - RETURNING 410"
       );
 
@@ -189,7 +191,7 @@ export const createMoodCheckIn = async (
       });
     }
 
-    console.log(
+    debugLog(
       "SESSION VALID - CONTINUING"
     );
 
@@ -215,7 +217,7 @@ export const createMoodCheckIn = async (
     intensity,
     safetySession
   );
-    console.log(
+    debugLog(
       "SAFETY PIPELINE RESULT",
       {
         analysis:
@@ -239,7 +241,7 @@ export const createMoodCheckIn = async (
         pipelineResult.decision
       );
 
-    console.log(
+    debugLog(
       "MAPPED SAFETY LEVEL",
       {
         decision:
@@ -257,7 +259,7 @@ export const createMoodCheckIn = async (
         safetyLevel
       );
 
-    console.log(
+    debugLog(
       "SAFETY RESPONSE BUILT",
       {
         level:
@@ -281,7 +283,7 @@ export const createMoodCheckIn = async (
     const newMonitoringMode =
       pipelineResult.actions.monitoringMode;
 
-    console.log(
+    debugLog(
       "SAFETY SESSION UPDATE",
       {
         previousMode:
@@ -321,7 +323,7 @@ export const createMoodCheckIn = async (
         },
       });
 
-    console.log("CHECK-IN CREATED", {
+    debugLog("CHECK-IN CREATED", {
       id: checkIn.id,
       sessionId:
         checkIn.sessionId,
@@ -344,6 +346,11 @@ export const createMoodCheckIn = async (
         data: {
           lastSeenAt: new Date(),
 
+          // Sliding expiry: an active user keeps their history.
+          expiresAt: new Date(
+            Date.now() + SESSION_TTL_MS
+          ),
+
           safetyMonitoringMode:
             newMonitoringMode,
 
@@ -355,7 +362,7 @@ export const createMoodCheckIn = async (
         },
       });
 
-    console.log(
+    debugLog(
       "SAFETY SESSION UPDATED",
       {
         sessionId:
@@ -387,7 +394,7 @@ export const createMoodCheckIn = async (
     if (
       pipelineResult.actions.automatedCycleStopped
     ) {
-      console.log(
+      debugLog(
         "AUTOMATED CYCLE STOPPED",
         {
           decision: pipelineResult.decision,
@@ -452,7 +459,7 @@ export const createMoodCheckIn = async (
           checkIn.safetyLevel,
       });
 
-    console.log(
+    debugLog(
       "SKY RESPONSE GENERATED",
       {
         count:
@@ -482,7 +489,7 @@ export const createMoodCheckIn = async (
           checkIn.safetyLevel,
       });
 
-    console.log(
+    debugLog(
       "CONTENT RECOMMENDATIONS",
       {
         count:
@@ -494,11 +501,11 @@ export const createMoodCheckIn = async (
     // 14. Final response
     // ----------------------------------------
 
-    console.log(
+    debugLog(
       "CHECK-IN SUCCESS - RETURNING 201"
     );
 
-    console.log(
+    debugLog(
       "========== CHECK-IN END: 201 =========="
     );
 

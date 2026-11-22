@@ -7,7 +7,7 @@ datasource db {
 }
 
 model AnonymousSession {
-  id String @id @default(cuid())
+  id String @id @default(uuid())
 
   createdAt  DateTime  @default(now())
   expiresAt  DateTime?
@@ -19,6 +19,7 @@ model AnonymousSession {
   safetyElevatedStreak Int                  @default(0)
   safetyLastDecision   SafetyDecision?
   stories              Story[]
+  contentFeedback      ContentFeedback[]
 
   @@index([expiresAt])
 }
@@ -55,14 +56,32 @@ model Content {
   maxIntensity    Int?
   reviewNote      String?
   reviewedAt      DateTime?
+  platform        String?
+  language        String           @default("fa")
+  imageUrl        String?
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
   contexts        ContentContext[]
   moods           ContentMood[]
   states          ContentState[]
+  feedback        ContentFeedback[]
 
   @@index([status])
   @@index([type])
+  @@index([language])
+}
+
+model ContentFeedback {
+  id        String           @id @default(cuid())
+  sessionId String
+  contentId String
+  helpful   Boolean
+  createdAt DateTime         @default(now())
+  session   AnonymousSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  content   Content          @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, contentId])
+  @@index([contentId])
 }
 
 model ContentMood {
@@ -256,6 +275,9 @@ enum ContentType {
   MUSIC
   ACTIVITY
   TEXT
+  PODCAST
+  MOVIE
+  SERIES
 }
 
 enum ContentStatus {
