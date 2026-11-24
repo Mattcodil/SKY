@@ -1,11 +1,26 @@
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import "./App.css";
 import SafetyChatPage from "./pages/SafetyChatPage";
 import FeedbackButtons from "./components/FeedbackButtons";
+import Shell from "./components/Shell";
 import {
+  ChatIcon,
+  CheckIcon,
+  ChevronIcon,
+  ContentTypeIcon,
+  ExternalIcon,
+  LockIcon,
+  PenIcon,
+  PlayIcon,
+  StoriesIcon,
+} from "./components/Icons";
+import {
+  fa,
+  formatDuration,
   labelForContentType,
-  labelForSafetyLevel,
 } from "./labels";
+import { moodForEmotion } from "./sky";
 import {
   getStoredSessionId,
   storeSessionId,
@@ -90,6 +105,31 @@ const emotions: {
   { id: "EXHAUSTION", emoji: "😩", label: "خسته‌ام" },
   { id: "NEUTRAL", emoji: "😐", label: "مطمئن نیستم" },
 ];
+
+function NavRow({
+  icon,
+  title,
+  hint,
+  onClick,
+}: {
+  icon: ReactNode;
+  title: string;
+  hint: string;
+  onClick: () => void;
+}) {
+  return (
+    <button type="button" className="row" onClick={onClick}>
+      <span className="row-icon">{icon}</span>
+
+      <span className="row-text">
+        <strong>{title}</strong>
+        <small>{hint}</small>
+      </span>
+
+      <ChevronIcon size={20} />
+    </button>
+  );
+}
 
 function App() {
   // ----------------------------------------
@@ -327,153 +367,82 @@ function App() {
   };
 
   // ----------------------------------------
+  // NAVIGATION
+  // ----------------------------------------
+
+  const goTo = (next: Page) => {
+    if (next === "checkin") {
+      resetCheckIn();
+      return;
+    }
+
+    setPage(next);
+  };
+
+  // ----------------------------------------
+  // SAFETY CHAT
+  // ----------------------------------------
+
+  if (page === "safety-chat") {
+    return <SafetyChatPage onNavigate={goTo} />;
+  }
+
+  // ----------------------------------------
   // HOME
   // ----------------------------------------
-if (page === "safety-chat") {
-  return <SafetyChatPage />;
-}
 
   if (page === "home") {
     return (
-      <main className="app">
-        <section className="home-page">
-          <div className="sky-mark">
-            <div className="sky-symbol">☁</div>
-          </div>
+      <Shell page="home" compact={false} onNavigate={goTo}>
+        <h1>اینجا می‌تونی بگی حالت چطوره.</h1>
 
-          <p className="eyebrow">SKY</p>
+        <p className="lead">
+          لازم نیست جواب داشته باشی. گاهی فقط گفتنِ چیزی که
+          درونت می‌گذرد، کافی است.
+        </p>
 
-          <h1>
-            اینجا برای
-            <br />
-            گفتن، شنیدن و بودن است.
-          </h1>
+        <button
+          type="button"
+          className="btn-primary"
+          onClick={() => goTo("checkin")}
+        >
+          حالِ امروزم رو بگم
+        </button>
 
-          <p className="welcome-text">
-            لازم نیست همیشه جواب داشته باشی.
-            <br />
-            گاهی فقط گفتنِ چیزی که درونت می‌گذرد، کافی است.
-          </p>
+        <ul className="rows">
+          <li>
+            <NavRow
+              icon={<StoriesIcon />}
+              title="تجربه‌های آدم‌ها"
+              hint="داستان‌ها و صداهایی از زندگی واقعی"
+              onClick={() => goTo("stories")}
+            />
+          </li>
 
-          <div className="home-actions">
-            <button
-              type="button"
-              className="home-action primary"
-              onClick={() => setPage("checkin")}
-            >
-              <span className="home-action-icon">☁️</span>
+          <li>
+            <NavRow
+              icon={<PenIcon />}
+              title="حرفی که می‌خوام بگم"
+              hint="تجربه‌ات رو با دیگران به اشتراک بذار"
+              onClick={() => goTo("share")}
+            />
+          </li>
 
-              <span>
-                <strong>امروز چطوری؟</strong>
-                <small>حست رو با Sky در میون بذار</small>
-              </span>
+          <li>
+            <NavRow
+              icon={<ChatIcon />}
+              title="گفت‌وگوی ایمن"
+              hint="اگر نیاز داری چیزی رو جدی‌تر بررسی کنیم"
+              onClick={() => goTo("safety-chat")}
+            />
+          </li>
+        </ul>
 
-              <span className="home-arrow">←</span>
-            </button>
-
-            <button
-              type="button"
-              className="home-action"
-              onClick={() => setPage("stories")}
-            >
-              <span className="home-action-icon">🎧</span>
-
-              <span>
-                <strong>تجربه‌های آدم‌ها</strong>
-                <small>
-                  داستان‌ها و صداهایی از زندگی واقعی
-                </small>
-              </span>
-
-              <span className="home-arrow">←</span>
-            </button>
-
-            <button
-              type="button"
-              className="home-action"
-              onClick={() => setPage("share")}
-            >
-              <span className="home-action-icon">✍️</span>
-
-              <span>
-                <strong>حرفی که می‌خوام بگم</strong>
-                <small>
-                  داستان یا تجربه‌ات رو با دیگران به اشتراک بذار
-                </small>
-              </span>
-
-              <span className="home-arrow">←</span>
-            </button>
-
-            <button
-              type="button"
-              className="home-action"
-              onClick={() => setPage("safety-chat")}
-
-            >
-
-              <span className="home-action-icon">🧠</span>
-
-              <span>
-                <strong>گفت و گوی ایمن</strong>
-                <small>
-اگر نیاز داری چیزی رو جدی تر بررسی کنیم 
-                </small>
-              </span>
-
-              <span className="home-arrow">
-
-              </span>
-            </button>
-          </div>
-
-          <p className="privacy-note">
-            🔒 انتخاب با توست؛ چیزی بدون اجازه‌ات منتشر نمی‌شود.
-          </p>
-        </section>
-
-        <section className="bottom-note">
-          <span>گاهی فقط گفتنش، قدم اول است.</span>
-        </section>
-
-        <nav className="bottom-nav">
-          <button
-            type="button"
-            className="bottom-nav-item active"
-            onClick={() => setPage("home")}
-          >
-            <span>⌂</span>
-            <small>خانه</small>
-          </button>
-
-          <button
-            type="button"
-            className="bottom-nav-item"
-            onClick={() => setPage("stories")}
-          >
-            <span>🎧</span>
-            <small>تجربه‌ها</small>
-          </button>
-
-          <button
-            type="button"
-            className="bottom-nav-item"
-            onClick={() => setPage("share")}
-          >
-            <span>✍️</span>
-            <small>گفتن</small>
-          </button>
-
-          <button
-            type="button"
-            className="bottom-nav-item"
-            disabled
-          >
-            <span>♡</span>
-            <small>من</small>
-          </button>
-        </nav>
-      </main>
+        <p className="privacy">
+          <LockIcon size={16} />
+          انتخاب با توست؛ چیزی بدون اجازه‌ات منتشر نمی‌شود.
+        </p>
+      </Shell>
     );
   }
 
@@ -483,147 +452,78 @@ if (page === "safety-chat") {
 
   if (page === "stories") {
     return (
-      <main className="app">
-        <section className="stories-page">
-          <button
-            type="button"
-            className="back-button"
-            onClick={() => setPage("home")}
-          >
-            ← برگشت
-          </button>
+      <Shell page="stories" onNavigate={goTo}>
+        <h1>تجربه‌های آدم‌ها</h1>
 
-          <div className="stories-header">
-            <div className="sky-mark">
-              <div className="sky-symbol">🎧</div>
-            </div>
+        <p className="lead">
+          حرف‌هایی از آدم‌هایی که روزهای سختی را زندگی کرده‌اند،
+          عبور کرده‌اند یا هنوز درگیرشان هستند.
+        </p>
 
-            <p className="eyebrow">SKY STORIES</p>
+        {storiesLoading && (
+          <p className="muted">داریم تجربه‌ها رو می‌خونیم...</p>
+        )}
 
-            <h1>
-              تجربه‌های
-              <br />
-              آدم‌ها
-            </h1>
+        {storiesError && (
+          <p className="error" role="alert">
+            {storiesError}
+          </p>
+        )}
 
-            <p className="welcome-text">
-              حرف‌هایی از آدم‌هایی که روزهای سختی را
-              <br />
-              زندگی کرده‌اند، عبور کرده‌اند یا هنوز درگیرشان هستند.
-            </p>
-          </div>
-
-          {storiesLoading && (
-            <p className="welcome-text">
-              داریم تجربه‌ها رو می‌خونیم...
-            </p>
-          )}
-
-          {storiesError && (
-            <p className="error-message">
-              {storiesError}
-            </p>
-          )}
-
-          {!storiesLoading && !storiesError && (
-            <div className="stories-list">
-              {stories.length === 0 ? (
-                <p className="welcome-text">
-                  هنوز تجربه‌ای برای نمایش وجود نداره.
-                </p>
-              ) : (
-                stories.map((story) => (
-                  <article
-                    className="story-card"
-                    key={story.id}
-                  >
-                    <div className="story-top">
-                      <span className="story-type">
-                        {story.type}
-                      </span>
-
+        {!storiesLoading && !storiesError && (
+          <>
+            {stories.length === 0 ? (
+              <p className="muted">
+                هنوز تجربه‌ای برای نمایش وجود نداره.
+              </p>
+            ) : (
+              <ul className="story-list">
+                {stories.map((story) => (
+                  <li className="story" key={story.id}>
+                    <p className="story-meta">
+                      <strong>{story.author}</strong>
+                      <span>{labelForContentType(story.type)}</span>
                       {story.duration && (
-                        <span className="story-duration">
-                          {story.duration}
-                        </span>
+                        <span>{story.duration}</span>
                       )}
-                    </div>
+                    </p>
 
                     <h2>{story.title}</h2>
 
-                    <p>{story.description}</p>
+                    <p className="story-text">
+                      {story.description}
+                    </p>
 
-                    <div className="story-bottom">
-                      <span>
-                        از طرف:{" "}
-                        <strong>{story.author}</strong>
-                      </span>
+                    {story.type !== "EXPERIENCE" && (
+                      <button
+                        type="button"
+                        className="btn-ghost"
+                        onClick={() =>
+                          alert(
+                            "پخش آزمایشی؛ بعداً فایل صوتی واقعی اینجا قرار می‌گیرد."
+                          )
+                        }
+                      >
+                        <PlayIcon size={16} />
+                        گوش دادن
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        )}
 
-                      {story.type !== "EXPERIENCE" && (
-                        <button
-                          type="button"
-                          className="listen-button"
-                          onClick={() =>
-                            alert(
-                              "پخش آزمایشی؛ بعداً فایل صوتی واقعی اینجا قرار می‌گیرد."
-                            )
-                          }
-                        >
-                          ▶ گوش دادن
-                        </button>
-                      )}
-                    </div>
-                  </article>
-                ))
-              )}
-            </div>
-          )}
-        </section>
-
-        <section className="bottom-note">
-          <span>
-            شاید تجربه‌ی یک نفر، چیزی باشد که امروز به آن نیاز داری.
-          </span>
-        </section>
-
-        <nav className="bottom-nav">
-          <button
-            type="button"
-            className="bottom-nav-item"
-            onClick={() => setPage("home")}
-          >
-            <span>⌂</span>
-            <small>خانه</small>
-          </button>
-
-          <button
-            type="button"
-            className="bottom-nav-item active"
-            onClick={() => setPage("stories")}
-          >
-            <span>🎧</span>
-            <small>تجربه‌ها</small>
-          </button>
-
-          <button
-            type="button"
-            className="bottom-nav-item"
-            onClick={() => setPage("share")}
-          >
-            <span>✍️</span>
-            <small>گفتن</small>
-          </button>
-
-          <button
-            type="button"
-            className="bottom-nav-item"
-            disabled
-          >
-            <span>♡</span>
-            <small>من</small>
-          </button>
-        </nav>
-      </main>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={() => goTo("share")}
+        >
+          <PenIcon size={18} />
+          تجربه‌ی خودت رو بنویس
+        </button>
+      </Shell>
     );
   }
 
@@ -632,119 +532,103 @@ if (page === "safety-chat") {
   // ----------------------------------------
 
   if (page === "checkin" && response) {
+    const isCrisis = response.safety.level === "CRISIS";
+
     return (
-      <main className="app">
-        <section className="response-page">
-          <div className="sky-mark">
-            <div className="sky-symbol">☁</div>
-          </div>
+      <Shell
+        page="checkin"
+        mood={moodForEmotion(response.checkIn.emotion)}
+        onNavigate={goTo}
+      >
+        <h1>ممنون که گفتی.</h1>
 
-          <p className="eyebrow">SKY</p>
+        <p className="lead">این‌ها می‌تونه کمکت کنه.</p>
 
-          <h1>
-            ممنون که
-            <br />
-            گفتی.
-          </h1>
+        <p
+          className={`note ${isCrisis ? "note-crisis" : ""}`}
+          role={isCrisis ? "alert" : undefined}
+        >
+          {response.safety.message}
+        </p>
 
-          <p className="welcome-text">
-            بر اساس چیزی که گفتی،
-            <br />
-            این‌ها می‌تونه برات مناسب باشه.
-          </p>
+        {response.safety.actions.length > 0 && (
+          <section className="block">
+            <h2>قدم‌های کوچک</h2>
 
-          <section className="response-card">
-            <div className="section-heading">
-              <span>وضعیت</span>
+            <ul className="steps">
+              {response.safety.actions.map((action, index) => (
+                <li key={`${action}-${index}`}>{action}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-              <strong
-                className={`safety-level ${response.safety.level.toLowerCase()}`}
-              >
-                {labelForSafetyLevel(response.safety.level)}
-              </strong>
-            </div>
+        {response.content.length > 0 && (
+          <section className="block">
+            <h2>شاید این کمکت کنه</h2>
 
-            <p className="safety-message">
-              {response.safety.message}
-            </p>
+            <ul className="media-list">
+              {response.content.map((content) => {
+                const duration = formatDuration(
+                  content.durationSeconds
+                );
 
-            {response.safety.actions.length > 0 && (
-              <div className="actions-section">
-                <h2>پیشنهاد Sky</h2>
-
-                <div className="action-list">
-                  {response.safety.actions.map(
-                    (action, index) => (
-                      <div
-                        className="action-item"
-                        key={`${action}-${index}`}
-                      >
-                        <span className="action-number">
-                          {index + 1}
-                        </span>
-
-                        <span>{action}</span>
-                      </div>
-                    )
-                  )}
-                </div>
-              </div>
-            )}
-
-            {response.content.length > 0 && (
-              <div className="content-section">
-                <div className="section-heading">
-                  <span>شاید این بهت کمک کنه</span>
-                </div>
-
-                {response.content.map((content) => (
-                  <article
-                    className="content-card"
-                    key={content.id}
-                  >
-                    <span className="content-type">
-                      {labelForContentType(content.type)}
+                return (
+                  <li className="media" key={content.id}>
+                    <span className="media-icon">
+                      <ContentTypeIcon
+                        type={content.type}
+                        size={22}
+                      />
                     </span>
 
-                    <h2>{content.title}</h2>
+                    <div className="media-body">
+                      <p className="media-meta">
+                        <span>
+                          {labelForContentType(content.type)}
+                        </span>
+                        {duration && <span>{duration}</span>}
+                      </p>
 
-                    {content.description && (
-                      <p>{content.description}</p>
-                    )}
+                      <h3>{content.title}</h3>
 
-                    {content.url && (
-                      <a
-                        href={content.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="content-link"
-                      >
-                        مشاهده محتوا
-                      </a>
-                    )}
+                      {content.description && (
+                        <p className="media-desc">
+                          {content.description}
+                        </p>
+                      )}
 
-                    <FeedbackButtons contentId={content.id} />
-                  </article>
-                ))}
-              </div>
-            )}
+                      <div className="media-actions">
+                        {content.url && (
+                          <a
+                            className="media-link"
+                            href={content.url}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            باز کردن
+                            <ExternalIcon size={16} />
+                          </a>
+                        )}
 
-            <button
-              type="button"
-              className="continue-button"
-              onClick={resetCheckIn}
-            >
-              دوباره Check-in کن
-            </button>
+                        <FeedbackButtons contentId={content.id} />
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
+        )}
 
-          <section className="bottom-note">
-            <span>
-              گاهی فقط گفتنش، قدم اول است.
-            </span>
-          </section>
-        </section>
-      </main>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={resetCheckIn}
+        >
+          دوباره بگم چه حسی دارم
+        </button>
+      </Shell>
     );
   }
 
@@ -753,381 +637,238 @@ if (page === "safety-chat") {
   // ----------------------------------------
 
   if (page === "share") {
-    // SUCCESS
     if (shareSubmitted) {
       return (
-        <main className="app">
-          <section className="share-success-page">
-            <div className="sky-mark">
-              <div className="sky-symbol">☁</div>
-            </div>
+        <Shell
+          page="share"
+          mood="HAPPY"
+          onNavigate={(next) => {
+            resetShare();
+            goTo(next);
+          }}
+        >
+          <span className="success-mark">
+            <CheckIcon size={26} />
+          </span>
 
-            <p className="eyebrow">SKY</p>
+          <h1>حرفت رسید.</h1>
 
-            <h1>
-              حرفت
-              <br />
-              رسید.
-            </h1>
+          <p className="lead">
+            ممنون که تجربه‌ات رو با ما در میون گذاشتی. قبل از
+            انتشار، Sky اون رو بررسی می‌کنه. اگر تأیید بشه،
+            می‌تونه به دست کسی برسه که شاید دقیقاً به شنیدنش نیاز
+            داره.
+          </p>
 
-            <p className="welcome-text">
-              ممنون که تجربه‌ات رو با ما در میون گذاشتی.
-              <br />
-              قبل از انتشار، تجربه‌ات توسط Sky بررسی می‌شه.
-            </p>
+          <p className="note">
+            {shareIdentity === "anonymous"
+              ? "به صورت ناشناس منتشر می‌شه."
+              : "با نام خودت منتشر می‌شه."}
+          </p>
 
-            <div className="success-card">
-              <span className="success-icon">✓</span>
-
-              <h2>تجربه‌ات دریافت شد</h2>
-
-              <p>
-                اگر تأیید بشه، می‌تونه به دست کسی برسه
-                که شاید دقیقاً به شنیدنش نیاز داشته باشه.
-              </p>
-
-              <div className="success-identity">
-                {shareIdentity === "anonymous"
-                  ? "🌫️ انتشار به صورت ناشناس"
-                  : "👤 انتشار با نام خودت"}
-              </div>
-            </div>
-
-            <button
-              type="button"
-              className="continue-button"
-              onClick={resetShare}
-            >
-              برگشت به خانه
-            </button>
-          </section>
-
-          <section className="bottom-note">
-            <span>
-              شاید چیزی که ازش عبور کردی، به کسی امید بده.
-            </span>
-          </section>
-        </main>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={resetShare}
+          >
+            برگشت به خانه
+          </button>
+        </Shell>
       );
     }
 
-    // SHARE FORM
     return (
-      <main className="app">
-        <section className="share-page">
+      <Shell page="share" onNavigate={goTo}>
+        <h1>حرفی که می‌خوای بگی.</h1>
+
+        <p className="lead">
+          شاید چیزی رو پشت سر گذاشتی، شاید هنوز داری باهاش زندگی
+          می‌کنی. اگر دوست داشتی، با آدم‌های دیگه به اشتراک بذارش.
+        </p>
+
+        <section className="block">
+          <label className="label" htmlFor="story-text">
+            حرفت رو اینجا بنویس
+          </label>
+
+          <textarea
+            id="story-text"
+            className="field"
+            value={storyText}
+            onChange={(event) => setStoryText(event.target.value)}
+            placeholder="هر چیزی که دوست داری تعریف کنی..."
+            rows={8}
+          />
+
+          <p className="hint">
+            ضبط صدا به‌زودی اضافه می‌شه.
+          </p>
+        </section>
+
+        <fieldset className="block choices">
+          <legend className="label">چطور منتشر بشه؟</legend>
+
           <button
             type="button"
-            className="back-button"
-            onClick={() => setPage("home")}
+            role="radio"
+            aria-checked={shareIdentity === "anonymous"}
+            className={`choice ${
+              shareIdentity === "anonymous" ? "selected" : ""
+            }`}
+            onClick={() => setShareIdentity("anonymous")}
           >
-            ← برگشت
+            <span className="choice-dot" />
+            <span>
+              <strong>ناشناس</strong>
+              <small>اسم من نمایش داده نشه</small>
+            </span>
           </button>
 
-          <div className="sky-mark">
-            <div className="sky-symbol">☁</div>
-          </div>
+          <button
+            type="button"
+            role="radio"
+            aria-checked={shareIdentity === "named"}
+            className={`choice ${
+              shareIdentity === "named" ? "selected" : ""
+            }`}
+            onClick={() => setShareIdentity("named")}
+          >
+            <span className="choice-dot" />
+            <span>
+              <strong>با اسم خودم</strong>
+              <small>دوست دارم اسمم کنار تجربه‌ام باشه</small>
+            </span>
+          </button>
+        </fieldset>
 
-          <p className="eyebrow">SKY</p>
+        <p className="privacy">
+          <LockIcon size={16} />
+          قبل از انتشار، Sky تجربه‌ات رو بررسی می‌کنه؛ بدون تأیید
+          منتشر نمی‌شه.
+        </p>
 
-          <h1>
-            حرفی که
-            <br />
-            می‌خوای بگی.
-          </h1>
-
-          <p className="welcome-text">
-            شاید چیزی رو پشت سر گذاشتی،
-            <br />
-            شاید هنوز داری باهاش زندگی می‌کنی.
-            <br />
-            اگر دوست داشتی، با آدم‌های دیگه به اشتراک بذارش.
+        {shareError && (
+          <p className="error" role="alert">
+            {shareError}
           </p>
+        )}
 
-          <section className="share-card">
-            <div className="section-heading">
-              <span>چطور می‌خوای حرف بزنی؟</span>
-              <span className="optional">اختیاری</span>
-            </div>
-
-            <div className="share-options">
-              <button
-                type="button"
-                className="share-option selected"
-              >
-                <span className="share-option-icon">
-                  ✍️
-                </span>
-
-                <span>
-                  <strong>نوشتن</strong>
-                  <small>
-                    تجربه‌ات رو با کلمات خودت تعریف کن
-                  </small>
-                </span>
-              </button>
-
-              <button
-                type="button"
-                className="share-option"
-                disabled
-              >
-                <span className="share-option-icon">
-                  🎙️
-                </span>
-
-                <span>
-                  <strong>گفتن</strong>
-                  <small>
-                    تجربه‌ات رو با صدای خودت ضبط کن
-                  </small>
-                </span>
-
-                <span className="coming-soon">
-                  به‌زودی
-                </span>
-              </button>
-            </div>
-
-            <div className="message-section">
-              <div className="section-heading">
-                <span>حرفت رو اینجا بنویس</span>
-              </div>
-
-              <textarea
-                value={storyText}
-                onChange={(event) =>
-                  setStoryText(event.target.value)
-                }
-                placeholder="هر چیزی که دوست داری تعریف کنی..."
-                rows={8}
-              />
-            </div>
-
-            <div className="privacy-box">
-              <span>🔒</span>
-
-              <p>
-                قبل از انتشار، تجربه‌ات توسط Sky بررسی می‌شه.
-                <br />
-                بدون تأیید منتشر نخواهد شد.
-              </p>
-            </div>
-
-            <div className="publish-choice">
-              <div className="section-heading">
-                <span>چطور منتشر بشه؟</span>
-              </div>
-
-              <button
-                type="button"
-                className={`identity-option ${
-                  shareIdentity === "anonymous"
-                    ? "selected"
-                    : ""
-                }`}
-                onClick={() =>
-                  setShareIdentity("anonymous")
-                }
-              >
-                <span>🌫️</span>
-
-                <span>
-                  <strong>ناشناس</strong>
-                  <small>
-                    اسم من نمایش داده نشه
-                  </small>
-                </span>
-              </button>
-
-              <button
-                type="button"
-                className={`identity-option ${
-                  shareIdentity === "named"
-                    ? "selected"
-                    : ""
-                }`}
-                onClick={() =>
-                  setShareIdentity("named")
-                }
-              >
-                <span>👤</span>
-
-                <span>
-                  <strong>با اسم خودم</strong>
-                  <small>
-                    دوست دارم اسمم کنار تجربه‌ام باشه
-                  </small>
-                </span>
-              </button>
-            </div>
-
-            {shareError && (
-              <p className="error-message">
-                {shareError}
-              </p>
-            )}
-
-            <button
-              type="button"
-              className="continue-button"
-              disabled={
-                !storyText.trim() || shareLoading
-              }
-              onClick={handleShareSubmit}
-            >
-              {shareLoading
-                ? "در حال ارسال..."
-                : "ارسال برای بررسی"}
-            </button>
-          </section>
-        </section>
-
-        <section className="bottom-note">
-          <span>
-            شاید چیزی که ازش عبور کردی، به کسی امید بده.
-          </span>
-        </section>
-      </main>
+        <button
+          type="button"
+          className="btn-primary"
+          disabled={!storyText.trim() || shareLoading}
+          onClick={handleShareSubmit}
+        >
+          {shareLoading ? "در حال ارسال..." : "ارسال برای بررسی"}
+        </button>
+      </Shell>
     );
   }
 
   // ----------------------------------------
-  // CHECK-IN PAGE
+  // CHECK-IN FORM
   // ----------------------------------------
 
   return (
-    <main className="app">
-      <section className="welcome">
-        <div className="sky-mark">
-          <div className="sky-symbol">☁</div>
-        </div>
+    <Shell
+      page="checkin"
+      mood={moodForEmotion(emotion)}
+      onNavigate={goTo}
+    >
+      <h1>الان چه حسی داری؟</h1>
 
-        <p className="eyebrow">SKY</p>
+      <p className="lead">لازم نیست جواب کاملی داشته باشی.</p>
 
-        <h1>
-          امروز
-          <br />
-          چطوری؟
-        </h1>
+      <div className="chips" role="group" aria-label="حس الان">
+        {emotions.map((item) => {
+          const isSelected = emotion === item.id;
 
-        <p className="welcome-text">
-          لازم نیست جواب کاملی داشته باشی.
-          <br />
-          فقط بگو الان چه حسی داری.
-        </p>
-      </section>
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={`chip ${isSelected ? "selected" : ""}`}
+              aria-pressed={isSelected}
+              onClick={() => setEmotion(item.id)}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </div>
 
-      <section className="checkin-card">
-        <div className="section-heading">
-          <span>حس الانم</span>
-          <span className="optional">اختیاری</span>
-        </div>
+      {emotion && (
+        <section className="block">
+          <h2 id="intensity-label">شدتش چقدره؟</h2>
 
-        <div className="emotion-grid">
-          {emotions.map((item) => {
-            const isSelected = emotion === item.id;
-
-            return (
+          <div
+            className="scale"
+            role="radiogroup"
+            aria-labelledby="intensity-label"
+          >
+            {[1, 2, 3, 4, 5].map((step) => (
               <button
-                key={item.id}
+                key={step}
                 type="button"
-                className={`emotion-card ${
-                  isSelected ? "selected" : ""
+                role="radio"
+                aria-checked={intensity === step}
+                className={`scale-step ${
+                  intensity === step ? "selected" : ""
                 }`}
-                onClick={() => setEmotion(item.id)}
-                aria-pressed={isSelected}
+                onClick={() => setIntensity(step)}
               >
-                <span className="emotion-emoji">
-                  {item.emoji}
-                </span>
-
-                <span className="emotion-label">
-                  {item.label}
-                </span>
+                {fa(step)}
               </button>
-            );
-          })}
-        </div>
-
-        {emotion && (
-          <div className="intensity-section">
-            <div className="section-heading">
-              <span>شدت این حس چقدره؟</span>
-
-              <strong>{intensity} از 5</strong>
-            </div>
-
-            <input
-              className="intensity-slider"
-              type="range"
-              min="1"
-              max="5"
-              value={intensity}
-              onChange={(event) =>
-                setIntensity(
-                  Number(event.target.value)
-                )
-              }
-            />
-
-            <div className="slider-labels">
-              <span>کم</span>
-              <span>زیاد</span>
-            </div>
-          </div>
-        )}
-
-        <div className="message-section">
-          <div className="section-heading">
-            <span>
-              اگر دوست داری، بگو چی شده
-            </span>
-
-            <span className="optional">
-              اختیاری
-            </span>
+            ))}
           </div>
 
-          <textarea
-            value={message}
-            onChange={(event) =>
-              setMessage(event.target.value)
-            }
-            placeholder="اینجا می‌تونی هر چیزی که توی ذهنت هست بنویسی..."
-            rows={4}
-          />
-        </div>
+          <div className="scale-labels">
+            <span>کم</span>
+            <span>خیلی زیاد</span>
+          </div>
+        </section>
+      )}
 
-        <button
-          type="button"
-          className="continue-button"
-          disabled={!emotion || loading}
-          onClick={handleCheckIn}
-        >
-          {loading
-            ? "داریم گوش می‌دیم..."
-            : selectedEmotion
-              ? `ادامه با حس «${selectedEmotion.label}»`
-              : "اول حست رو انتخاب کن"}
-        </button>
+      <section className="block">
+        <label className="label" htmlFor="checkin-message">
+          اگر دوست داری، بگو چی شده
+          <span className="optional">اختیاری</span>
+        </label>
 
-        {error && (
-          <p className="error-message">
-            {error}
-          </p>
-        )}
+        <textarea
+          id="checkin-message"
+          className="field"
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
+          placeholder="اینجا می‌تونی هر چیزی که توی ذهنت هست بنویسی..."
+          rows={4}
+        />
+      </section>
 
-        <p className="privacy-note">
-          🔒 چیزی بدون اجازه‌ات منتشر نمی‌شه.
+      <button
+        type="button"
+        className="btn-primary"
+        disabled={!emotion || loading}
+        onClick={handleCheckIn}
+      >
+        {loading
+          ? "داریم گوش می‌دیم..."
+          : selectedEmotion
+            ? `ادامه با حس «${selectedEmotion.label}»`
+            : "اول حست رو انتخاب کن"}
+      </button>
+
+      {error && (
+        <p className="error" role="alert">
+          {error}
         </p>
-      </section>
+      )}
 
-      <section className="bottom-note">
-        <span>
-          گاهی فقط گفتنش، قدم اول است.
-        </span>
-      </section>
-    </main>
+      <p className="privacy">
+        <LockIcon size={16} />
+        چیزی بدون اجازه‌ات منتشر نمی‌شه.
+      </p>
+    </Shell>
   );
 }
 

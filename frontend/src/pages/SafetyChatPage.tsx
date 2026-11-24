@@ -1,4 +1,6 @@
 import { useState } from "react";
+import Shell from "../components/Shell";
+import type { NavPage } from "../components/Shell";
 import { getStoredSessionId, storeSessionId } from "../api/session";
 import {
   analyzeSafety,
@@ -85,7 +87,11 @@ const actionLabels: Record<string, string> = {
     "ادامه خودکار این فرایند متوقف شده است.",
 };
 
-export default function SafetyChatPage() {
+type Props = {
+  onNavigate: (page: NavPage) => void;
+};
+
+export default function SafetyChatPage({ onNavigate }: Props) {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
 
@@ -213,32 +219,20 @@ export default function SafetyChatPage() {
   };
 
   return (
-    <main className="app">
+    <Shell
+      page="safety-chat"
+      onNavigate={onNavigate}
+    >
       <section className="safety-chat-page">
         <div className="safety-chat-container">
-
-          {/* HEADER */}
           <header className="safety-chat-header">
-            <div className="sky-mark">
-              <div className="sky-symbol">
-                ☁
-              </div>
-            </div>
-
-            <p className="eyebrow">
-              SKY
-            </p>
-
             <h1 className="safety-chat-title">
               گفت‌وگوی ایمن
             </h1>
 
             <p className="safety-chat-subtitle">
-              هر چیزی که دوست داری می‌تونی
-              اینجا بنویسی.
-              <br />
-              Sky بر اساس چیزی که می‌گی،
-              با احتیاط پاسخ می‌ده.
+              هر چیزی که دوست داری می‌تونی اینجا بنویسی. Sky بر
+              اساس چیزی که می‌گی، با احتیاط پاسخ می‌ده.
             </p>
           </header>
 
@@ -431,7 +425,7 @@ export default function SafetyChatPage() {
           {messages.length > 0 && (
             <button
               type="button"
-              className="continue-button"
+              className="btn-secondary"
               onClick={
                 handleNewConversation
               }
@@ -440,14 +434,8 @@ export default function SafetyChatPage() {
             </button>
           )}
 
-          <section className="bottom-note">
-            <span>
-              گاهی فقط گفتنش، قدم اول است.
-            </span>
-          </section>
-
         </div>
       </section>
-    </main>
+    </Shell>
   );
 }
