@@ -21,11 +21,15 @@
   --ink: #1b2a41;
   --ink-2: #44556d;
   --ink-3: #5c6c83;
-  --mist: #e8edf2;
-  --paper: #fbfcfd;
+  --mist: #eaf1f8;
+  --paper: #fdfeff;
   --line: #d9e0e8;
-  --lamp: #f0c27b;
-  --lamp-soft: #fbeccb;
+  --lamp: #ffc94d;
+  --lamp-soft: #fff1cc;
+  --lamp-deep: #e6a921;
+  --tone-sun: #fff0c4;
+  --tone-sky: #dcedfd;
+  --tone-mint: #dcf3e5;
   --rose: #b85a5a;
   --rose-soft: #fbeceb;
   --focus: #1b2a41;
@@ -77,10 +81,16 @@ body {
 }
 
 .page {
+  position: relative;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   gap: 22px;
-  padding: 26px 22px 32px;
+  margin-top: -32px;
+  padding: 32px 22px 32px;
+  border-radius: 32px 32px 0 0;
+  background: var(--paper);
+  box-shadow: 0 -10px 30px rgba(27, 42, 65, 0.07);
 }
 
 .page h1 {
@@ -122,9 +132,8 @@ body {
   --rain: 0;
 
   position: relative;
-  height: 216px;
+  height: 292px;
   overflow: hidden;
-  border-radius: 0 0 var(--r-lg) var(--r-lg);
   background: linear-gradient(
     180deg,
     var(--sky-top),
@@ -137,7 +146,7 @@ body {
 }
 
 .sky-compact {
-  height: 140px;
+  height: 176px;
 }
 
 .sky[data-mood="DEFAULT"] {
@@ -145,25 +154,70 @@ body {
   --sky-bottom: #f0d9b5;
 }
 
-.sky[data-mood="HAPPY"] {
-  --sky-top: #5ea3d8;
-  --sky-bottom: #f8e5b0;
+/* sunrise: bright blue melting into gold */
+.sky[data-mood="MORNING"] {
+  --sky-top: #4fa6e8;
+  --sky-bottom: #ffe2a0;
+  --orb-x: 62%;
+  --orb-y: 74%;
+  --orb: #fff4c6;
+  --orb-glow: rgba(255, 220, 130, 0.85);
+  --cloud: 1;
+}
+
+/* high sun, clear blue */
+.sky[data-mood="DAY"] {
+  --sky-top: #3b96e4;
+  --sky-bottom: #c4e6fb;
+  --orb-x: 70%;
+  --orb-y: 32%;
+  --orb: #fff6c9;
+  --orb-glow: rgba(255, 236, 150, 0.8);
+  --cloud: 1;
+}
+
+/* periwinkle to peach */
+.sky[data-mood="EVENING"] {
+  --sky-top: #6a7fd0;
+  --sky-bottom: #ffc8a2;
+  --orb-x: 50%;
+  --orb-y: 82%;
+  --orb: #ffd38d;
+  --orb-glow: rgba(255, 196, 120, 0.75);
+  --cloud: 0.9;
+}
+
+/* a lit, friendly night */
+.sky[data-mood="NIGHT"] {
+  --sky-top: #1d2b57;
+  --sky-bottom: #5d72b6;
   --orb-x: 72%;
   --orb-y: 34%;
-  --orb: #fff3c4;
-  --orb-glow: rgba(255, 240, 180, 0.7);
-  --cloud: 0.4;
+  --orb: #fff7dc;
+  --orb-glow: rgba(255, 244, 200, 0.55);
+  --cloud: 0.22;
+  --stars: 0.95;
+}
+
+.sky[data-mood="HAPPY"] {
+  --sky-top: #3f9be6;
+  --sky-bottom: #ffe9a8;
+  --orb-x: 72%;
+  --orb-y: 34%;
+  --orb: #fff6c9;
+  --orb-glow: rgba(255, 232, 140, 0.9);
+  --cloud: 0.9;
 }
 
 .sky[data-mood="SAD"] {
-  --sky-top: #4f647c;
-  --sky-bottom: #a9b9c7;
-  --orb-x: 22%;
-  --orb-y: 72%;
-  --orb: #d8e0e8;
-  --orb-glow: rgba(216, 224, 232, 0.35);
+  --sky-top: #58728f;
+  --sky-bottom: #b9cbdc;
+  --orb-x: 70%;
+  --orb-y: 64%;
+  --orb: #ffe7b0;
+  --orb-glow: rgba(255, 220, 150, 0.6);
   --cloud: 0.95;
-  --rain: 0.6;
+  --rain: 0.5;
 }
 
 .sky[data-mood="ANXIETY"] {
@@ -245,6 +299,22 @@ body {
   transition:
     left 1.4s ease,
     top 1.4s ease;
+  animation: sunrise 2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* the one orchestrated moment: the light rises when the app opens */
+@keyframes sunrise {
+  from {
+    translate: 0 56px;
+    scale: 0.85;
+    opacity: 0;
+  }
+}
+
+@keyframes cloud-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .sky-stars {
@@ -271,9 +341,12 @@ body {
   height: 32px;
   border-radius: 999px;
   background: #fff;
-  opacity: calc(var(--cloud) * 0.85);
+  opacity: var(--cloud);
+  filter: drop-shadow(0 8px 10px rgba(27, 42, 65, 0.12));
   transition: opacity 1.4s ease;
-  animation: drift 34s ease-in-out infinite alternate;
+  animation:
+    cloud-in 1.8s 0.35s ease-out both,
+    drift 34s ease-in-out infinite alternate;
 }
 
 .sky-cloud::before,
@@ -307,16 +380,16 @@ body {
   top: 66%;
   left: 4%;
   transform: scale(1.35);
-  animation-duration: 46s;
-  animation-direction: alternate-reverse;
+  animation-duration: 1.8s, 46s;
+  animation-direction: normal, alternate-reverse;
 }
 
 .sky-cloud-c {
   top: 30%;
   left: 36%;
   transform: scale(0.7);
-  opacity: calc(var(--cloud) * 0.6);
-  animation-duration: 28s;
+  opacity: calc(var(--cloud) * 0.7);
+  animation-duration: 1.8s, 28s;
 }
 
 @keyframes drift {
@@ -356,7 +429,8 @@ body {
     transition: none;
   }
 
-  .sky-cloud {
+  .sky-cloud,
+  .sky-orb {
     animation: none;
   }
 }
@@ -388,17 +462,27 @@ body {
 }
 
 .btn-primary {
-  background: var(--ink);
-  color: #fff;
+  background: var(--lamp);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--lamp-deep);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #263a58;
+  background: #ffd467;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--lamp-deep);
 }
 
 .btn-primary:disabled {
-  background: #cfd7e0;
+  background: #dfe6ee;
   color: #5c6c83;
+  box-shadow: none;
   cursor: not-allowed;
 }
 
@@ -453,7 +537,7 @@ body {
 }
 
 .row:hover .row-icon {
-  background: var(--lamp-soft);
+  filter: brightness(0.96);
 }
 
 .row-icon {
@@ -465,7 +549,19 @@ body {
   border-radius: var(--r-sm);
   background: var(--mist);
   color: var(--ink);
-  transition: background 0.2s;
+  transition: filter 0.2s;
+}
+
+.tone-sun {
+  background: var(--tone-sun);
+}
+
+.tone-sky {
+  background: var(--tone-sky);
+}
+
+.tone-mint {
+  background: var(--tone-mint);
 }
 
 .row-text {
@@ -986,15 +1082,17 @@ body {
   min-height: 56px;
   border: 0;
   border-radius: var(--r-md);
-  background: var(--ink);
-  color: #fff;
+  background: var(--lamp);
+  box-shadow: 0 4px 0 var(--lamp-deep);
+  color: var(--ink);
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .safety-chat-button:disabled {
-  background: #cfd7e0;
+  background: #dfe6ee;
+  box-shadow: none;
   color: #5c6c83;
   cursor: not-allowed;
 }

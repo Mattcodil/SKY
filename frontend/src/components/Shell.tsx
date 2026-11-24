@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { ReactNode } from "react";
 import SkyBand from "./SkyBand";
 import {
@@ -6,6 +7,7 @@ import {
   StoriesIcon,
   ChatIcon,
 } from "./Icons";
+import { timeOfDaySky } from "../sky";
 import type { SkyMood } from "../sky";
 
 export type NavPage =
@@ -48,9 +50,13 @@ export default function Shell({
   onNavigate,
   children,
 }: Props) {
+  // Without a chosen emotion, the sky follows the time of day.
+  const [daySky] = useState<SkyMood>(() => timeOfDaySky());
+  const skyMood = mood === "DEFAULT" ? daySky : mood;
+
   return (
     <div className="app">
-      <SkyBand mood={mood} compact={compact} />
+      <SkyBand mood={skyMood} compact={compact} />
 
       <main className="page">{children}</main>
 

@@ -20,7 +20,7 @@ import {
   formatDuration,
   labelForContentType,
 } from "./labels";
-import { moodForEmotion } from "./sky";
+import { greetingForNow, moodForEmotion } from "./sky";
 import {
   getStoredSessionId,
   storeSessionId,
@@ -108,18 +108,20 @@ const emotions: {
 
 function NavRow({
   icon,
+  tone,
   title,
   hint,
   onClick,
 }: {
   icon: ReactNode;
+  tone: "sun" | "sky" | "mint";
   title: string;
   hint: string;
   onClick: () => void;
 }) {
   return (
     <button type="button" className="row" onClick={onClick}>
-      <span className="row-icon">{icon}</span>
+      <span className={`row-icon tone-${tone}`}>{icon}</span>
 
       <span className="row-text">
         <strong>{title}</strong>
@@ -394,11 +396,11 @@ function App() {
   if (page === "home") {
     return (
       <Shell page="home" compact={false} onNavigate={goTo}>
-        <h1>اینجا می‌تونی بگی حالت چطوره.</h1>
+        <h1>{greetingForNow()}! حالت چطوره؟</h1>
 
         <p className="lead">
-          لازم نیست جواب داشته باشی. گاهی فقط گفتنِ چیزی که
-          درونت می‌گذرد، کافی است.
+          لازم نیست جواب کاملی داشته باشی. هر وقت آماده بودی،
+          فقط بگو چه حسی داری.
         </p>
 
         <button
@@ -413,6 +415,7 @@ function App() {
           <li>
             <NavRow
               icon={<StoriesIcon />}
+              tone="sky"
               title="تجربه‌های آدم‌ها"
               hint="داستان‌ها و صداهایی از زندگی واقعی"
               onClick={() => goTo("stories")}
@@ -422,6 +425,7 @@ function App() {
           <li>
             <NavRow
               icon={<PenIcon />}
+              tone="sun"
               title="حرفی که می‌خوام بگم"
               hint="تجربه‌ات رو با دیگران به اشتراک بذار"
               onClick={() => goTo("share")}
@@ -431,6 +435,7 @@ function App() {
           <li>
             <NavRow
               icon={<ChatIcon />}
+              tone="mint"
               title="گفت‌وگوی ایمن"
               hint="اگر نیاز داری چیزی رو جدی‌تر بررسی کنیم"
               onClick={() => goTo("safety-chat")}
