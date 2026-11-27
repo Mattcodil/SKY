@@ -5,7 +5,8 @@
     "dev": "nodemon",
     "build": "tsc",
     "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed:catalog": "ts-node prisma/seed-persian-catalog.ts"
   },
   "keywords": [],
   "author": "",
