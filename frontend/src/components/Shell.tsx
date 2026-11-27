@@ -6,6 +6,7 @@ import {
   MoodIcon,
   StoriesIcon,
   ChatIcon,
+  ClockIcon,
 } from "./Icons";
 import { timeOfDaySky } from "../sky";
 import type { SkyMood } from "../sky";
@@ -15,7 +16,10 @@ export type NavPage =
   | "checkin"
   | "stories"
   | "share"
-  | "safety-chat";
+  | "safety-chat"
+  | "history"
+  | "help"
+  | "about";
 
 type Props = {
   page: NavPage;
@@ -34,6 +38,7 @@ const items: {
 }[] = [
   { id: "home", label: "خانه", icon: <HomeIcon /> },
   { id: "checkin", label: "حال امروز", icon: <MoodIcon /> },
+  { id: "history", label: "مسیر من", icon: <ClockIcon /> },
   {
     id: "stories",
     label: "تجربه‌ها",
@@ -56,7 +61,11 @@ export default function Shell({
 
   return (
     <div className="app">
-      <SkyBand mood={skyMood} compact={compact} />
+      <SkyBand
+        mood={skyMood}
+        compact={compact}
+        onHelp={page === "help" ? undefined : () => onNavigate("help")}
+      />
 
       <main className="page">{children}</main>
 

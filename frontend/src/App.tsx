@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import "./App.css";
 import SafetyChatPage from "./pages/SafetyChatPage";
+import HistoryPage from "./pages/HistoryPage";
+import HelpPage from "./pages/HelpPage";
+import AboutPage from "./pages/AboutPage";
 import FeedbackButtons from "./components/FeedbackButtons";
 import Shell from "./components/Shell";
 import {
@@ -33,7 +36,10 @@ type Page =
   | "checkin"
   | "stories"
   | "share"
-  | "safety-chat";
+  | "safety-chat"
+  | "history"
+  | "help"
+  | "about";
 type Emotion =
   | "HAPPY"
   | "SAD"
@@ -389,6 +395,10 @@ function App() {
     return <SafetyChatPage onNavigate={goTo} />;
   }
 
+  if (page === "history") return <HistoryPage onNavigate={goTo} />;
+  if (page === "help") return <HelpPage onNavigate={goTo} />;
+  if (page === "about") return <AboutPage onNavigate={goTo} />;
+
   // ----------------------------------------
   // HOME
   // ----------------------------------------
@@ -443,10 +453,14 @@ function App() {
           </li>
         </ul>
 
-        <p className="privacy">
+        <button
+          type="button"
+          className="privacy privacy-link"
+          onClick={() => goTo("about")}
+        >
           <LockIcon size={16} />
           انتخاب با توست؛ چیزی بدون اجازه‌ات منتشر نمی‌شود.
-        </p>
+        </button>
       </Shell>
     );
   }

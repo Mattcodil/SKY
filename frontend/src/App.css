@@ -1135,7 +1135,7 @@ body {
   max-width: 480px;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   padding-bottom: env(safe-area-inset-bottom);
   background: rgba(251, 252, 253, 0.94);
   backdrop-filter: blur(12px);
@@ -1171,4 +1171,162 @@ body {
   height: 4px;
   border-radius: 0 0 4px 4px;
   background: var(--lamp);
+}
+
+/* =====================================================
+   History, help, about
+===================================================== */
+
+.sky-help {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  inset-inline-end: 18px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  background: rgba(27, 42, 65, 0.28);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sky-help:focus-visible {
+  outline: 3px solid var(--lamp);
+  outline-offset: 2px;
+}
+
+.privacy-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-3);
+}
+
+.week-dot {
+  flex: none;
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--mist);
+}
+
+.dot-empty {
+  background: transparent;
+  border: 2px dashed var(--line);
+}
+
+.dot-HAPPY { background: #ffc94d; }
+.dot-SAD { background: #8fb3d9; }
+.dot-ANXIETY { background: #b9a8e0; }
+.dot-FEAR { background: #a99bc9; }
+.dot-STRESS { background: #f0a07a; }
+.dot-ANGER { background: #e57b7b; }
+.dot-LONELINESS { background: #7fb7b0; }
+.dot-EXHAUSTION { background: #9aa8bd; }
+.dot-SELF_WORTH,
+.dot-MOTIVATION,
+.dot-RELATIONSHIP,
+.dot-GRIEF,
+.dot-NEUTRAL { background: #c7d4e2; }
+
+.hist-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 2px;
+}
+
+.hist-row .week-dot {
+  width: 28px;
+  height: 28px;
+  margin-top: 2px;
+}
+
+.hist-msg {
+  margin-top: 4px;
+  color: var(--ink-2);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+a.row {
+  text-decoration: none;
+}
+
+.help-num {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.help-call {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--lamp);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--ink-2);
+}
+
+.facts li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.9;
+}
+
+.facts svg {
+  flex: none;
+  margin-top: 5px;
+}
+
+.danger-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
