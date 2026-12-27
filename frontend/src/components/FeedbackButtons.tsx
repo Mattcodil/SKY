@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { sendContentFeedback } from "../api/skyApi";
 import { getStoredSessionId } from "../api/session";
+import { ThumbDownIcon, ThumbUpIcon } from "./Icons";
 
 type Props = {
   contentId: string;
@@ -29,34 +30,40 @@ export default function FeedbackButtons({ contentId }: Props) {
   };
 
   if (status === "sent") {
-    return (
-      <p className="feedback-thanks">ممنون که گفتی 💙</p>
-    );
+    return <p className="feedback-thanks">ممنون که گفتی</p>;
   }
 
   return (
-    <div className="feedback">
-      <span>این کمکت کرد؟</span>
+    <div
+      className="feedback"
+      role="group"
+      aria-label="این کمکت کرد؟"
+    >
+      <span className="feedback-ask">کمکت کرد؟</span>
 
       <button
         type="button"
+        className="icon-btn"
+        aria-label="آره، کمک کرد"
         disabled={status === "sending"}
         onClick={() => send(true)}
       >
-        👍 آره
+        <ThumbUpIcon size={18} />
       </button>
 
       <button
         type="button"
+        className="icon-btn"
+        aria-label="نه، کمک نکرد"
         disabled={status === "sending"}
         onClick={() => send(false)}
       >
-        👎 نه
+        <ThumbDownIcon size={18} />
       </button>
 
       {status === "error" && (
-        <span className="feedback-error">
-          ارسال نشد، دوباره امتحان کن.
+        <span className="feedback-error" role="alert">
+          ارسال نشد
         </span>
       )}
     </div>

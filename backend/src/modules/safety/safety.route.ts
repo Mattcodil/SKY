@@ -8,9 +8,11 @@ const router = Router();
 
 router.post("/analyze", (req, res) => {
   try {
+    // The chat screen has no intensity control: without one, the
+    // decision rests on the text alone (1 never raises the level).
     const {
       message,
-      intensity,
+      intensity = 1,
     } = req.body;
 
     if (

@@ -12,6 +12,7 @@ const router = Router();
 router.get("/", async (_req, res) => {
   try {
     const stories = await prisma.story.findMany({
+      omit: { sessionId: true },
       where: {
         status: StoryStatus.PUBLISHED,
       },
@@ -54,6 +55,7 @@ router.post("/", async (req, res) => {
       identity === "named" ? "NAMED" : "ANONYMOUS";
 
     const story = await prisma.story.create({
+      omit: { sessionId: true },
       data: {
         text: text.trim(),
         identity: normalizedIdentity,
@@ -108,6 +110,7 @@ router.patch("/stories/:id/reject", async (req, res) => {
     }
 
     const updatedStory = await prisma.story.update({
+      omit: { sessionId: true },
       where: {
         id,
       },
@@ -158,6 +161,7 @@ router.patch("/stories/:id/approve", async (req, res) => {
     }
 
     const updatedStory = await prisma.story.update({
+      omit: { sessionId: true },
       where: {
         id,
       },
