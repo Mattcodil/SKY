@@ -7,6 +7,7 @@ import HelpPage from "./pages/HelpPage";
 import AboutPage from "./pages/AboutPage";
 import FeedbackButtons from "./components/FeedbackButtons";
 import Shell from "./components/Shell";
+import HelpLines from "./components/HelpLines";
 import {
   ChatIcon,
   CheckIcon,
@@ -579,6 +580,8 @@ function App() {
         >
           {response.safety.message}
         </p>
+
+        {isCrisis && <HelpLines />}
 
         {response.safety.actions.length > 0 && (
           <section className="block">

@@ -211,12 +211,15 @@ export const createMoodCheckIn = async (
           null) as SafetyDecision | null,
     };
 
-    const pipelineResult =
-  runSafetyPipeline(
-    message ?? "",
-    intensity,
-    safetySession
-  );
+    // A strong positive feeling is not a warning sign.
+    const isPositive =
+      emotion === "HAPPY" || emotion === "MOTIVATION";
+
+    const pipelineResult = runSafetyPipeline(
+      message ?? "",
+      isPositive ? 1 : intensity,
+      safetySession
+    );
     debugLog(
       "SAFETY PIPELINE RESULT",
       {

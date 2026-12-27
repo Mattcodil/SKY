@@ -96,7 +96,7 @@ test("HIGH_RISK_LOW_CONF", {
  */
 
 test(
-  "ELEVATED #3 → HUMAN_REVIEW_REQUIRED",
+  "ELEVATED #3 STAYS ELEVATED",
   {
     riskIntent: "LOW",
     confidence: 0.90,

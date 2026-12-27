@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Shell from "../components/Shell";
+import HelpLines from "../components/HelpLines";
 import type { NavPage } from "../components/Shell";
 import { getStoredSessionId, storeSessionId } from "../api/session";
 import {
@@ -367,6 +368,8 @@ export default function SafetyChatPage({ onNavigate }: Props) {
                 </p>
               </section>
             )}
+
+          {(isCrisis || showEmergencyResources) && <HelpLines />}
 
           {/* INPUT */}
           <section className="safety-chat-card">
