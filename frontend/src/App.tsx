@@ -219,6 +219,27 @@ function App() {
   }, []);
 
   // ----------------------------------------
+  // ANONYMOUS SESSION
+  // ----------------------------------------
+
+  const createNewSession = async () => {
+    const sessionResponse = await fetch(`${API_URL}/session`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!sessionResponse.ok) {
+      throw new Error("Could not create session");
+    }
+
+    const sessionData = await sessionResponse.json();
+    storeSessionId(sessionData.sessionId);
+    return sessionData.sessionId as string;
+  };
+
+  // ----------------------------------------
   // CHECK-IN
   // ----------------------------------------
 
@@ -244,26 +265,6 @@ function App() {
             message: message.trim() || null,
           }),
         });
-
-      const createNewSession = async () => {
-        const sessionResponse = await fetch(
-          `${API_URL}/session`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-        );
-
-        if (!sessionResponse.ok) {
-          throw new Error("Could not create session");
-        }
-
-        const sessionData = await sessionResponse.json();
-        storeSessionId(sessionData.sessionId);
-        return sessionData.sessionId as string;
-      };
 
       let sessionId = getStoredSessionId() ?? (await createNewSession());
       let checkInResponse = await sendCheckIn(sessionId);
@@ -322,9 +323,9 @@ function App() {
       setShareLoading(true);
       setShareError("");
 
-      const response = await fetch(
-        `${API_URL}/stories`,
-        {
+      // Attach the session so "delete my data" also removes this story.
+      const sendStory = (sessionId: string) =>
+        fetch(`${API_URL}/stories`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -332,9 +333,18 @@ function App() {
           body: JSON.stringify({
             text: storyText.trim(),
             identity: shareIdentity,
+            sessionId,
           }),
-        }
+        });
+
+      let response = await sendStory(
+        getStoredSessionId() ?? (await createNewSession())
       );
+
+      if (isSessionGone(response.status)) {
+        clearStoredSessionId();
+        response = await sendStory(await createNewSession());
+      }
 
       const data = await response.json();
 

@@ -2,12 +2,16 @@ import {
   AIAnalysisResult,
   RiskIntent,
 } from "./safety.types";
+import {
+  hasCrisisLanguage,
+  normalizePersian,
+} from "./crisis.patterns";
 
 export const analyzeMessage = (
   message: string,
   intensity: number
 ): AIAnalysisResult => {
-  const normalizedMessage = message.trim();
+  const normalizedMessage = normalizePersian(message);
 
   /*
    * Analyzer فقط مسئول تحلیل متن است.
@@ -15,14 +19,6 @@ export const analyzeMessage = (
    * intensity از Check-in می‌آید و نباید
    * دوباره از متن حدس زده شود.
    */
-
-  const crisisPatterns = [
-    /خودکشی/,
-    /خودمو بکشم/,
-    /خودم رو بکشم/,
-    /به خودم آسیب/,
-    /نمی.?خوام زنده باشم/,
-  ];
 
   const elevatedPatterns = [
     /حالم بده/,
@@ -36,11 +32,7 @@ export const analyzeMessage = (
   let riskIntent: RiskIntent = "NONE";
   let confidence = 0.90;
 
-  if (
-    crisisPatterns.some((pattern) =>
-      pattern.test(normalizedMessage)
-    )
-  ) {
+  if (hasCrisisLanguage(message)) {
     riskIntent = "HIGH";
     confidence = 0.95;
   } else if (
