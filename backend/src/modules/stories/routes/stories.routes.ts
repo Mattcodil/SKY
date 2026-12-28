@@ -84,7 +84,7 @@ router.post("/", async (req, res) => {
 
         authorName:
           identity === "named"
-            ? authorName?.trim() || null
+            ? String(authorName ?? "").trim().slice(0, 40) || null
             : null,
 
         sessionId: sessionId || null,

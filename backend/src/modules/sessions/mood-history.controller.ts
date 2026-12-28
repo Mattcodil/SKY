@@ -1,6 +1,7 @@
 
 import type { Request, Response } from "express";
 import { prisma } from "../../config/prisma";
+import { decryptMessage } from "../../utils/message-crypto";
 
 export async function getMoodHistory(
   req: Request,
@@ -124,7 +125,10 @@ export async function getMoodHistory(
 
     return res.status(200).json({
       status: "ok",
-      items,
+      items: items.map((item) => ({
+        ...item,
+        message: decryptMessage(item.message, sessionId),
+      })),
       pagination: {
         limit,
         hasMore,

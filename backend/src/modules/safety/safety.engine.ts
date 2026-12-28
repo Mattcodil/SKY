@@ -11,8 +11,8 @@ export type SafetyDecision =
   | "HIGH_RISK_LOW_CONF"
   | "HUMAN_REVIEW_REQUIRED";
 
-const LOW_CONFIDENCE_THRESHOLD = 0.60;
-const MAX_ELEVATED_STREAK = 3;
+// 3 is the default on the slider, so it must not raise the level by itself.
+const HIGH_INTENSITY = 4;
 
 export const assessSafety = (
   evidence: StructuredEvidence,
@@ -75,17 +75,13 @@ export const assessSafety = (
   /*
    * 5. ELEVATED
    *
-   * اگر کاربر چند بار پشت سر هم ELEVATED بوده،
-   * سیستم باید به بررسی انسانی escalate کند.
+   * Repeated ELEVATED results stay ELEVATED. There is no human reviewer
+   * yet, so we never stop the user's suggestions while waiting for one.
    */
   if (
     riskIntent === "LOW" ||
-    intensity >= 3
+    intensity >= HIGH_INTENSITY
   ) {
-    if (session.elevatedStreak >= 2) {
-      return "HUMAN_REVIEW_REQUIRED";
-    }
-
     return "ELEVATED";
   }
 

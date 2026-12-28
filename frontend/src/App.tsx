@@ -7,6 +7,7 @@ import HelpPage from "./pages/HelpPage";
 import AboutPage from "./pages/AboutPage";
 import FeedbackButtons from "./components/FeedbackButtons";
 import Shell from "./components/Shell";
+import HelpLines from "./components/HelpLines";
 import {
   ChatIcon,
   CheckIcon,
@@ -15,7 +16,6 @@ import {
   ExternalIcon,
   LockIcon,
   PenIcon,
-  PlayIcon,
   StoriesIcon,
 } from "./components/Icons";
 import {
@@ -84,14 +84,12 @@ type CheckInResponse = {
   }[];
 };
 
+// Matches what GET /api/stories returns.
 type Story = {
   id: string;
-  type: string;
-  title: string;
-  description: string;
-  author: string;
-  duration: string | null;
-  status?: string;
+  text: string;
+  identity: "NAMED" | "ANONYMOUS";
+  authorName: string | null;
 };
 
 const API_URL: string =
@@ -180,6 +178,7 @@ function App() {
   const [shareIdentity, setShareIdentity] = useState<
     "anonymous" | "named"
   >("anonymous");
+  const [shareName, setShareName] = useState("");
 
   const selectedEmotion = emotions.find(
     (item) => item.id === emotion
@@ -319,6 +318,11 @@ function App() {
       return;
     }
 
+    if (shareIdentity === "named" && !shareName.trim()) {
+      setShareError("اسمی که می‌خوای نمایش داده بشه رو بنویس.");
+      return;
+    }
+
     try {
       setShareLoading(true);
       setShareError("");
@@ -333,6 +337,8 @@ function App() {
           body: JSON.stringify({
             text: storyText.trim(),
             identity: shareIdentity,
+            authorName:
+              shareIdentity === "named" ? shareName.trim() : null,
             sessionId,
           }),
         });
@@ -381,6 +387,7 @@ function App() {
     setStoryText("");
     setShareError("");
     setShareIdentity("anonymous");
+    setShareName("");
     setPage("home");
   };
 
@@ -510,33 +517,14 @@ function App() {
                 {stories.map((story) => (
                   <li className="story" key={story.id}>
                     <p className="story-meta">
-                      <strong>{story.author}</strong>
-                      <span>{labelForContentType(story.type)}</span>
-                      {story.duration && (
-                        <span>{story.duration}</span>
-                      )}
+                      <strong>
+                        {(story.identity === "NAMED" &&
+                          story.authorName) ||
+                          "ناشناس"}
+                      </strong>
                     </p>
 
-                    <h2>{story.title}</h2>
-
-                    <p className="story-text">
-                      {story.description}
-                    </p>
-
-                    {story.type !== "EXPERIENCE" && (
-                      <button
-                        type="button"
-                        className="btn-ghost"
-                        onClick={() =>
-                          alert(
-                            "پخش آزمایشی؛ بعداً فایل صوتی واقعی اینجا قرار می‌گیرد."
-                          )
-                        }
-                      >
-                        <PlayIcon size={16} />
-                        گوش دادن
-                      </button>
-                    )}
+                    <p className="story-text">{story.text}</p>
                   </li>
                 ))}
               </ul>
@@ -579,6 +567,8 @@ function App() {
         >
           {response.safety.message}
         </p>
+
+        {isCrisis && <HelpLines />}
 
         {response.safety.actions.length > 0 && (
           <section className="block">
@@ -769,6 +759,23 @@ function App() {
             </span>
           </button>
         </fieldset>
+
+        {shareIdentity === "named" && (
+          <section className="block">
+            <label className="label" htmlFor="story-name">
+              اسمی که نمایش داده بشه
+            </label>
+
+            <input
+              id="story-name"
+              className="field"
+              type="text"
+              maxLength={40}
+              value={shareName}
+              onChange={(event) => setShareName(event.target.value)}
+            />
+          </section>
+        )}
 
         <p className="privacy">
           <LockIcon size={16} />
