@@ -13,12 +13,8 @@ export const errorHandler = (
 ) => {
   console.error("Unhandled error:", error);
 
-  /*
-   * JSON parsing error
-   * Happens when express.json() cannot parse
-   * the request body.
-   */
-  if (error instanceof SyntaxError) {
+  // express.json() could not parse the request body.
+  if ((error as { type?: string }).type === "entity.parse.failed") {
     return res.status(400).json({
       status: "error",
       message: "Invalid JSON body",
@@ -30,9 +26,12 @@ export const errorHandler = (
     error.status ??
     500;
 
+  // Server errors can carry database or file details: log them, never send them.
   return res.status(statusCode).json({
     status: "error",
     message:
-      error.message || "Internal server error",
+      statusCode < 500 && error.message
+        ? error.message
+        : "Internal server error",
   });
 };

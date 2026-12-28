@@ -11,6 +11,7 @@ const router = Router();
 router.get("/", async (_req, res) => {
   try {
     const stories = await prisma.story.findMany({
+      omit: { sessionId: true },
       where: {
         status: StoryStatus.PUBLISHED,
       },
@@ -53,7 +54,26 @@ router.post("/", async (req, res) => {
       });
     }
 
+    // The session id lets "delete my data" find this story later.
+    if (sessionId) {
+      const session =
+        typeof sessionId === "string"
+          ? await prisma.anonymousSession.findUnique({
+              where: { id: sessionId },
+              select: { id: true },
+            })
+          : null;
+
+      if (!session) {
+        return res.status(404).json({
+          status: "error",
+          message: "سشن پیدا نشد.",
+        });
+      }
+    }
+
     const story = await prisma.story.create({
+      omit: { sessionId: true },
       data: {
         text: text.trim(),
 
@@ -64,7 +84,7 @@ router.post("/", async (req, res) => {
 
         authorName:
           identity === "named"
-            ? authorName?.trim() || null
+            ? String(authorName ?? "").trim().slice(0, 40) || null
             : null,
 
         sessionId: sessionId || null,

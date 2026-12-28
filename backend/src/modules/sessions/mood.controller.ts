@@ -1,4 +1,5 @@
 import { debugLog } from "../../utils/logger";
+import { encryptMessage } from "../../utils/message-crypto";
 import { SESSION_TTL_MS } from "./session.config";
 import { Request, Response } from "express";
 import { prisma } from "../../config/prisma";
@@ -211,12 +212,15 @@ export const createMoodCheckIn = async (
           null) as SafetyDecision | null,
     };
 
-    const pipelineResult =
-  runSafetyPipeline(
-    message ?? "",
-    intensity,
-    safetySession
-  );
+    // A strong positive feeling is not a warning sign.
+    const isPositive =
+      emotion === "HAPPY" || emotion === "MOTIVATION";
+
+    const pipelineResult = runSafetyPipeline(
+      message ?? "",
+      isPositive ? 1 : intensity,
+      safetySession
+    );
     debugLog(
       "SAFETY PIPELINE RESULT",
       {
@@ -318,7 +322,9 @@ export const createMoodCheckIn = async (
           state: state ?? null,
           context: context ?? null,
           intensity,
-          message: message ?? null,
+          message: message
+            ? encryptMessage(String(message), sessionId)
+            : null,
           safetyLevel,
         },
       });
@@ -411,7 +417,7 @@ export const createMoodCheckIn = async (
           state: checkIn.state,
           context: checkIn.context,
           intensity: checkIn.intensity,
-          message: checkIn.message,
+          message: message || null,
           safetyLevel: checkIn.safetyLevel,
           createdAt: checkIn.createdAt,
         },
@@ -523,7 +529,7 @@ export const createMoodCheckIn = async (
         intensity:
           checkIn.intensity,
         message:
-          checkIn.message,
+          message || null,
         safetyLevel:
           checkIn.safetyLevel,
         createdAt:
