@@ -6,7 +6,8 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test src/**/*.test.ts",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "encrypt:messages": "tsx prisma/encrypt-existing-messages.ts",
     "seed:catalog": "ts-node prisma/seed-persian-catalog.ts"
   },
   "keywords": [],
