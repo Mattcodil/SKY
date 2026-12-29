@@ -19,3 +19,6 @@ build/
 
 # generated
 /backend/src/generated/prisma
+
+# model evaluation output
+/eval/results/
