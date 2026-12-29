@@ -118,8 +118,6 @@ async function parseResponse(response: Response) {
 }
 
 export async function createSession(): Promise<CreateSessionResponse> {
-  console.log("Creating Sky session...");
-
   const response = await fetch(
     `${API_BASE_URL}/session`,
     {
@@ -132,16 +130,12 @@ export async function createSession(): Promise<CreateSessionResponse> {
 
   const data = await parseResponse(response);
 
-  console.log("Session created:", data);
-
   return data as CreateSessionResponse;
 }
 
 export async function createCheckIn(
   data: CheckInRequest
 ): Promise<CheckInResponse> {
-  console.log("Sending check-in:", data);
-
   const response = await fetch(
     `${API_BASE_URL}/check-in`,
     {
@@ -155,8 +149,6 @@ export async function createCheckIn(
 
   const result = await parseResponse(response);
 
-  console.log("Check-in response:", result);
-
   return result as CheckInResponse;
 }
 
@@ -164,8 +156,6 @@ export async function createCheckIn(
 export async function analyzeSafety(
   data: SafetyAnalyzeRequest
 ): Promise<SafetyAnalyzeResponse> {
-  console.log("Sending safety analysis:", data);
-
   const response = await fetch(
     `${API_BASE_URL}/safety/analyze`,
     {
@@ -178,8 +168,6 @@ export async function analyzeSafety(
   );
 
   const result = await parseResponse(response);
-
-  console.log("Safety analysis response:", result);
 
   return result as SafetyAnalyzeResponse;
 }
